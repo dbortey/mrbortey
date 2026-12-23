@@ -19,7 +19,7 @@ export default function NavRail() {
                     <Link
                         key={item.label}
                         href={item.href}
-                        className={`rounded-pill border-2 border-primary/60 px-4 py-3 text-center font-display text-sm transition-colors mobile:px-1 mobile:[writing-mode:vertical-rl] ${
+                        className={`rounded-pill border-2 border-primary/60 px-4 py-3 mobile:border-accent/40 mobile:bg-primary-hover/30 text-center font-display text-sm transition-colors mobile:px-1 mobile:[writing-mode:vertical-rl] ${
                             active ? 'bg-surface text-primary' : 'bg-primary text-surface hover:bg-primary-hover'
                         }`}
                     >

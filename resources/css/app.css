@@ -41,6 +41,18 @@
     }
 }
 
+@custom-variant above-mobile {
+    @media (width >= 768px) {
+        @slot;
+    }
+}
+
+@custom-variant desktop {
+    @media (width >= 1080px) {
+        @slot;
+    }
+}
+
 body {
     font-family: var(--font-body);
     color: var(--color-body);

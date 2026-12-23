@@ -17,7 +17,7 @@ export default function WorksIndex({ projects }: { projects: Project[] }) {
         <div className="mx-auto max-w-[1216px]">
             <h1 className="font-display text-[clamp(2rem,5vw,3.5rem)] uppercase text-surface">My Works</h1>
 
-            <div className="mt-6 grid gap-6 tablet:grid-cols-2 mobile:grid-cols-1 desktop:grid-cols-3">
+            <div className="mt-6 grid gap-6 above-mobile:grid-cols-2 desktop:grid-cols-3">
                 {projects.map((project) => (
                     <Link
                         key={project.slug}

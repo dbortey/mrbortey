@@ -36,7 +36,7 @@ export default function About({ bio, services, expertise, testimonials, pov, lin
 
             <section>
                 <h2 className="font-display text-2xl uppercase text-surface">Testimonials</h2>
-                <div className="mt-4 grid gap-4 tablet:grid-cols-2 mobile:grid-cols-1">
+                <div className="mt-4 grid gap-4 desktop:grid-cols-2">
                     {testimonials.map((t) => (
                         <figure key={t.author} className="rounded-xl border-2 border-accent/30 bg-primary-dark/40 p-5">
                             <blockquote className="text-surface/85 italic">&ldquo;{t.quote}&rdquo;</blockquote>
@@ -50,7 +50,7 @@ export default function About({ bio, services, expertise, testimonials, pov, lin
 
             <section>
                 <h2 className="font-display text-2xl uppercase text-surface">My POV</h2>
-                <div className="mt-4 grid gap-4 tablet:grid-cols-3 mobile:grid-cols-1">
+                <div className="mt-4 grid gap-4 desktop:grid-cols-3">
                     {pov.map((item) => (
                         <div key={item.title} className="rounded-xl border-2 border-accent/30 bg-primary-dark/40 p-5">
                             <h3 className="font-display text-lg uppercase text-accent-amber">{item.title}</h3>
