@@ -21,17 +21,21 @@ export default function Contact() {
     return (
         <div className="mx-auto max-w-[800px]">
             <h1 className="font-display text-[clamp(2rem,5vw,3.5rem)] uppercase text-surface">Start A-Project</h1>
-            <p className="mt-3 text-lg text-surface/85">
-                Tell me about your idea and I&apos;ll get back to you.
-            </p>
+            <p className="mt-3 text-lg text-surface/85">Tell me about your idea and I&apos;ll get back to you.</p>
 
             {typeof toast === 'string' && (
-                <div role="status" className="mt-4 rounded-xl border-2 border-accent-amber bg-accent-amber/10 p-4 text-surface">
+                <div
+                    role="status"
+                    className="mt-4 rounded-xl border-2 border-accent-amber bg-accent-amber/10 p-4 text-surface"
+                >
                     {toast}
                 </div>
             )}
 
-            <form onSubmit={submit} className="mt-6 space-y-4 rounded-2xl border-2 border-accent/30 bg-primary-dark/40 p-6 mobile:p-4">
+            <form
+                onSubmit={submit}
+                className="mt-6 space-y-4 rounded-2xl border-2 border-accent/30 bg-primary-dark/40 p-6 mobile:p-4"
+            >
                 <div>
                     <label htmlFor="name" className="mb-1 block text-sm text-surface/80">
                         Name

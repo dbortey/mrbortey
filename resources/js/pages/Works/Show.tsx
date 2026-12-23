@@ -39,7 +39,11 @@ export default function WorksShow({ project }: { project: Project }) {
             </div>
 
             {project.cover && (
-                <img src={project.cover} alt={project.title} className="mt-6 w-full rounded-xl border-2 border-accent/30" />
+                <img
+                    src={project.cover}
+                    alt={project.title}
+                    className="mt-6 w-full rounded-xl border-2 border-accent/30"
+                />
             )}
 
             <div

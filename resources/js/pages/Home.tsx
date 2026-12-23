@@ -69,7 +69,10 @@ export default function Home({ skills, pills, whatsapp }: Props) {
                         </div>
                         <div className="rounded-xl border-2 border-accent/50 bg-glass-dark p-5">
                             <h2 className="font-display text-xl uppercase text-surface">WhatsApp Me</h2>
-                            <a href={`https://wa.me/${whatsapp.replace(/[^0-9]/g, '')}`} className="mt-2 block text-surface/85 underline">
+                            <a
+                                href={`https://wa.me/${whatsapp.replace(/[^0-9]/g, '')}`}
+                                className="mt-2 block text-surface/85 underline"
+                            >
                                 {whatsapp}
                             </a>
                         </div>

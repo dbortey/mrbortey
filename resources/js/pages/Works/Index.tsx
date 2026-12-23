@@ -40,7 +40,9 @@ export default function WorksIndex({ projects }: { projects: Project[] }) {
                         )}
                         <div className="p-4">
                             <div className="flex items-baseline justify-between gap-2">
-                                <h2 className="font-display text-lg uppercase text-surface break-words">{project.title}</h2>
+                                <h2 className="font-display text-lg uppercase text-surface break-words">
+                                    {project.title}
+                                </h2>
                                 <span className="shrink-0 text-sm text-surface/60">{project.year}</span>
                             </div>
                             <p className="mt-1 text-sm text-surface/75">{project.summary}</p>

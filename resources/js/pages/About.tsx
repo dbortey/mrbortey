@@ -27,7 +27,10 @@ export default function About({ bio, services, expertise, testimonials, pov, lin
                 <h2 className="font-display text-2xl uppercase text-surface">Expertise</h2>
                 <ul className="mt-3 flex flex-wrap gap-2">
                     {expertise.map((item) => (
-                        <li key={item} className="rounded-pill border border-accent/60 bg-primary-hover/50 px-4 py-1 text-surface/90">
+                        <li
+                            key={item}
+                            className="rounded-pill border border-accent/60 bg-primary-hover/50 px-4 py-1 text-surface/90"
+                        >
                             {item}
                         </li>
                     ))}
