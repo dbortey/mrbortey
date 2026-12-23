@@ -23,7 +23,7 @@ type POV struct {
 
 func Show(r *web.Request) *web.Response {
 	return inertia.Render("About", inertia.Props{
-		"bio": "David Bortey is a self-taught designer and occasional frontend developer based in Ghana. I work across diverse projects from in-house initiatives to public platforms, schools, healthcare, and transit systems. My background blends creative and technical work, and I use both to ship things that are useful and beautiful.",
+		"bio":      "David Bortey is a self-taught designer and occasional frontend developer based in Ghana. I work across diverse projects from in-house initiatives to public platforms, schools, healthcare, and transit systems. My background blends creative and technical work, and I use both to ship things that are useful and beautiful.",
 		"services": "I design logos and identity systems, build websites, conduct user research, and create mobile apps and graphic design. Each project is an opportunity to combine craft with function.",
 		"expertise": []string{
 			"UI and UX design",
