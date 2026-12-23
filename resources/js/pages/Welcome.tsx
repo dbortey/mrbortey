@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+import SiteLayout from '../layouts/SiteLayout';
 import { GoArtwork } from '../welcome/artwork';
 
 interface Props {
@@ -138,3 +140,5 @@ function LaravelWordmark({ className }: { className?: string }) {
         </svg>
     );
 }
+
+Welcome.layout = (page: ReactNode) => <SiteLayout>{page}</SiteLayout>;
