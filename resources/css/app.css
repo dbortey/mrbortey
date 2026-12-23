@@ -11,4 +11,37 @@
         'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
     --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+
+    --font-display: 'Coda', 'Courier New', monospace;
+    --font-body: 'Inter', system-ui, sans-serif;
+
+    --color-primary: #3b0764;
+    --color-primary-hover: #581c87;
+    --color-primary-dark: #6b21a8;
+    --color-accent: #8b5cf6;
+    --color-accent-amber: #f59e0b;
+    --color-surface: #f3e8ff;
+    --color-ink: #0d0d0d;
+    --color-body: #383838;
+    --color-glass-dark: rgba(4, 4, 45, 0.4);
+    --color-glass-light: rgba(255, 255, 255, 0.25);
+
+    --radius-pill: 999px;
+}
+
+@custom-variant mobile {
+    @media (width < 768px) {
+        @slot;
+    }
+}
+
+@custom-variant tablet {
+    @media (width < 1080px) {
+        @slot;
+    }
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--color-body);
 }
