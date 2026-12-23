@@ -57,3 +57,5 @@ body {
     font-family: var(--font-body);
     color: var(--color-body);
 }
+
+@plugin "@tailwindcss/typography";
