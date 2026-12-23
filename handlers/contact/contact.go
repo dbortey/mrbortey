@@ -1,6 +1,8 @@
 package contact
 
 import (
+	"strings"
+
 	"go.laravel.com/inertia"
 	"go.laravel.com/mail"
 	"go.laravel.com/validation"
@@ -40,8 +42,10 @@ func Store(r *web.Request) *web.Response {
 		return web.Back()
 	}
 
+	name := strings.Join(strings.Fields(form.Name), " ")
+
 	if err := mail.To(mail.Addr("mrdbortey@gmail.com")).
-		Send(r, mails.ContactMessage{Name: form.Name, Email: form.Email, Message: form.Message}); err != nil {
+		Send(r, mails.ContactMessage{Name: name, Email: form.Email, Message: form.Message}); err != nil {
 		return web.Fail(err)
 	}
 

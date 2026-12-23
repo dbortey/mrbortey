@@ -2,6 +2,7 @@ package feature_test
 
 import (
 	"net/url"
+	"strings"
 	"testing"
 
 	"go.laravel.com/mail"
@@ -63,3 +64,18 @@ func TestContactHoneypotBlocksBots(t *testing.T) {
 
 	sent.AssertNothingSent()
 }
+
+func TestContactSanitizesNameHeaderInjection(t *testing.T) {
+	t.Parallel()
+	client := tests.New(t)
+	sent := mailtest.New(client)
+
+	client.Post("/contact", url.Values{
+		"name": {"Jane\r\nBcc: evil@example.com"}, "email": {"jane@example.com"}, "message": {"Hi"},
+	}).AssertRedirect("/")
+
+	sent.AssertSent(func(m mails.ContactMessage, email *mail.Email) bool {
+		return !strings.ContainsAny(m.Name, "\r\n")
+	})
+}
+
