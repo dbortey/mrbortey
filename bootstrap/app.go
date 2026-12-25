@@ -32,6 +32,9 @@ func Options() laravel.Options {
 			Health: "/up",
 		},
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
+			if os.Getenv("VERCEL") != "" {
+				m.Proxies = []string{"*"}
+			}
 			if hosts := vercelHosts(cfg); len(hosts) > 0 {
 				m.Replace(middleware.TrustHosts{Hosts: hosts})
 			}
