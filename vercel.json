@@ -2,13 +2,8 @@
     "$schema": "https://openapi.vercel.sh/vercel.json",
     "framework": null,
     "installCommand": "npm ci",
-    "buildCommand": "npm run build",
+    "buildCommand": "npm run build && cp public/build/manifest.json viteassets/manifest.json",
     "outputDirectory": "public",
-    "functions": {
-        "api/index.go": {
-            "includeFiles": "public/**"
-        }
-    },
     "rewrites": [
         {
             "source": "/(.*)",
