@@ -2,6 +2,7 @@
 .DS_Store
 .env
 .env.backup
+.env.local
 .env.production
 /.codex
 /.cursor/
@@ -28,4 +29,3 @@ analyze_export.py
 tests/visual/*.png
 /storage/editor
 /.vercel
-/vercel.json.bak
