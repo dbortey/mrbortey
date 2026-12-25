@@ -8,10 +8,15 @@ type Project = {
     cover: string;
 };
 
-export default function WorksIndex({ projects }: { projects: Project[] }) {
+type Props = {
+    meta: { title: string };
+    projects: Project[];
+};
+
+export default function WorksIndex({ meta, projects }: Props) {
     return (
         <section className="works">
-            <Head title="Works – mrbortey" />
+            <Head title={meta.title} />
             <div className="works-loop">
                 <div className="works-grid">
                     {projects.map((project) => (

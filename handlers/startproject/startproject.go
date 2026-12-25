@@ -1,14 +1,19 @@
 package startproject
 
 import (
+	"encoding/json"
+	"errors"
+	"path/filepath"
 	"strings"
 
+	"go.laravel.com/config"
 	"go.laravel.com/inertia"
 	"go.laravel.com/mail"
 	"go.laravel.com/validation"
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
+	"app/content"
 	"app/mails"
 )
 
@@ -17,41 +22,16 @@ type Option struct {
 	Label string `json:"label"`
 }
 
-func projects() []Option {
-	return []Option{
-		{Value: "website", Label: "Website"},
-		{Value: "branding", Label: "Branding"},
-		{Value: "front-end-only", Label: "Front-end Only"},
-		{Value: "wordpress", Label: "Wordpress"},
-		{Value: "mobile-app", Label: "Mobile App"},
-		{Value: "user-interface-design", Label: "User interface Design"},
-	}
-}
-
-func budgets() []Option {
-	return []Option{
-		{Value: "less-than-$200", Label: "less than $200"},
-		{Value: "$200 - $1,000", Label: "$200 - $1,000"},
-		{Value: "$1,000 - $10,000", Label: "$1,000 - $10,000"},
-		{Value: "more-than-$10,000", Label: "More than $10,000"},
-	}
-}
-
-func timelines() []Option {
-	return []Option{
-		{Value: "1-week", Label: "1 Week"},
-		{Value: "1-month", Label: "1 Month"},
-		{Value: "3-months", Label: "3 Months"},
-		{Value: "employment", Label: "Employment"},
-	}
+func loader(r *web.Request) *content.Loader {
+	return content.New(filepath.Join(config.From(r).App.BasePath, "content"))
 }
 
 func Show(r *web.Request) *web.Response {
-	return inertia.Render("StartProject", inertia.Props{
-		"projects":  projects(),
-		"budgets":   budgets(),
-		"timelines": timelines(),
-	})
+	page, err := loader(r).Page("start-project")
+	if err != nil {
+		return web.Fail(err)
+	}
+	return inertia.Render("StartProject", inertia.Props{"meta": page.Meta, "sections": page.Sections})
 }
 
 type NewProject struct {
@@ -72,11 +52,44 @@ func (f *NewProject) Rules() validation.Rules {
 		rule.Field(&f.Email, rule.Required, rule.Email, rule.Max(254)),
 		rule.Field(&f.Phone, rule.Required, rule.Max(40)),
 		rule.Field(&f.Business, rule.Required, rule.Max(160)),
-		rule.Field(&f.Project, rule.Required, rule.In("website", "branding", "front-end-only", "wordpress", "mobile-app", "user-interface-design")),
-		rule.Field(&f.Budget, rule.Required, rule.In("less-than-$200", "$200 - $1,000", "$1,000 - $10,000", "more-than-$10,000")),
-		rule.Field(&f.Timeline, rule.Required, rule.In("1-week", "1-month", "3-months", "employment")),
+		rule.Field(&f.Project, rule.Required),
+		rule.Field(&f.Budget, rule.Required),
+		rule.Field(&f.Timeline, rule.Required),
 		rule.Field(&f.Description, rule.Max(5000)),
 	)
+}
+
+type formContent struct {
+	Projects  []Option `json:"projects"`
+	Budgets   []Option `json:"budgets"`
+	Timelines []Option `json:"timelines"`
+}
+
+func options(r *web.Request) (formContent, error) {
+	page, err := loader(r).Page("start-project")
+	if err != nil {
+		return formContent{}, err
+	}
+	for _, section := range page.Sections {
+		if section.Type != "start-form" {
+			continue
+		}
+		var content formContent
+		if err := json.Unmarshal(section.Content, &content); err != nil {
+			return formContent{}, err
+		}
+		return content, nil
+	}
+	return formContent{}, errors.New("startproject: start-form section is missing")
+}
+
+func allowed(options []Option, value string) bool {
+	for _, option := range options {
+		if option.Value == value {
+			return true
+		}
+	}
+	return false
 }
 
 func Store(r *web.Request) *web.Response {
@@ -87,6 +100,25 @@ func Store(r *web.Request) *web.Response {
 
 	if form.Website != "" {
 		return web.Back()
+	}
+
+	available, err := options(r)
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	var invalid validation.Errors
+	if !allowed(available.Projects, form.Project) {
+		invalid.Add("project", "Select a project type.")
+	}
+	if !allowed(available.Budgets, form.Budget) {
+		invalid.Add("budget", "Select a budget.")
+	}
+	if !allowed(available.Timelines, form.Timeline) {
+		invalid.Add("timeline", "Select a timeline.")
+	}
+	if len(invalid) > 0 {
+		return web.InvalidErrors(invalid)
 	}
 
 	inquiry := mails.ProjectInquiry{

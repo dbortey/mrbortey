@@ -2,6 +2,7 @@ import { Head, Link } from '@inertiajs/react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import SiteLayout from '../../layouts/SiteLayout';
+import { focalPosition, type ImageData } from '../../types';
 
 type Paragraph = {
     text: string;
@@ -17,7 +18,7 @@ type Screenshot = {
 type Project = {
     slug: string;
     title: string;
-    cover: string;
+    cover: ImageData;
     siteUrl: string;
     siteLabel: string;
     linkInline?: boolean;
@@ -30,9 +31,22 @@ type Project = {
     deliverables: string[];
 };
 
+type Template = {
+    tldrLabel: string;
+    goalsLabel: string;
+    processLabel: string;
+    deliverablesLabel: string;
+    relatedHeading: string;
+    backLabel: string;
+    zoomLabel: string;
+    closeLabel: string;
+    lightboxLabel: string;
+};
+
 type Props = {
     project: Project;
     related: Project[];
+    template: Template;
 };
 
 function RichText({ paragraph }: { paragraph: Paragraph }) {
@@ -74,7 +88,7 @@ function CloseIcon() {
     );
 }
 
-export default function WorksShow({ project, related }: Props) {
+export default function WorksShow({ project, related, template }: Props) {
     const [lightbox, setLightbox] = useState<string | null>(null);
     const overlayRef = useRef<HTMLDivElement>(null);
     const closeRef = useRef<HTMLButtonElement>(null);
@@ -138,7 +152,14 @@ export default function WorksShow({ project, related }: Props) {
             <Head title={`${project.title} – mrbortey`} />
             <section className="case-hero">
                 <div className="case-hero-media" aria-hidden="true">
-                    <img className="case-hero-image" src={project.cover} alt="" width={1802} height={937} />
+                    <img
+                        className="case-hero-image"
+                        src={project.cover.src}
+                        alt=""
+                        width={1802}
+                        height={937}
+                        style={{ objectPosition: focalPosition(project.cover) }}
+                    />
                 </div>
 
                 <div className="case-hero-title-row">
@@ -171,14 +192,14 @@ export default function WorksShow({ project, related }: Props) {
                                 </section>
 
                                 <section className="case-card">
-                                    <h2 className="case-card-title case-card-title--standard">TLDR~</h2>
+                                    <h2 className="case-card-title case-card-title--standard">{template.tldrLabel}</h2>
                                     <p className="case-body case-body--tldr">
                                         <RichText paragraph={project.tldr} />
                                     </p>
                                 </section>
 
                                 <section className="case-card">
-                                    <h2 className="case-card-title case-card-title--standard">Goals</h2>
+                                    <h2 className="case-card-title case-card-title--standard">{template.goalsLabel}</h2>
                                     <div className="case-list case-list--spaced">
                                         {project.goals.map((goal) => (
                                             <p key={goal} className="case-body case-list-item">
@@ -189,7 +210,7 @@ export default function WorksShow({ project, related }: Props) {
                                 </section>
 
                                 <section className="case-card">
-                                    <h2 className="case-card-title case-card-title--tight">How it went</h2>
+                                    <h2 className="case-card-title case-card-title--tight">{template.processLabel}</h2>
                                     <div className="case-list case-list--spaced">
                                         {project.process.map((paragraph) => (
                                             <p key={paragraph.text} className="case-body case-list-item">
@@ -214,7 +235,7 @@ export default function WorksShow({ project, related }: Props) {
                                             <button
                                                 type="button"
                                                 className="case-shot-zoom"
-                                                aria-label="Zoom image"
+                                                aria-label={template.zoomLabel}
                                                 onClick={(event) => openLightbox(shot.src, event.currentTarget)}
                                             >
                                                 <ZoomIcon />
@@ -224,7 +245,9 @@ export default function WorksShow({ project, related }: Props) {
                                 </div>
 
                                 <section className="case-card">
-                                    <h2 className="case-card-title case-card-title--standard">Deliverables</h2>
+                                    <h2 className="case-card-title case-card-title--standard">
+                                        {template.deliverablesLabel}
+                                    </h2>
                                     <div className="case-list">
                                         {project.deliverables.map((item) => (
                                             <p key={item} className="case-body case-list-item">
@@ -240,7 +263,7 @@ export default function WorksShow({ project, related }: Props) {
 
                 <section className="case-related">
                     <div className="case-related-heading-row">
-                        <h2 className="case-related-heading">Transform ideas into reality</h2>
+                        <h2 className="case-related-heading">{template.relatedHeading}</h2>
                     </div>
 
                     <div className="case-related-loop">
@@ -256,11 +279,12 @@ export default function WorksShow({ project, related }: Props) {
                                         >
                                             <img
                                                 className="case-related-image"
-                                                src={item.cover}
+                                                src={item.cover.src}
                                                 alt=""
                                                 width={1802}
                                                 height={937}
                                                 loading="lazy"
+                                                style={{ objectPosition: focalPosition(item.cover) }}
                                             />
                                         </Link>
                                         <div className="case-related-title-row">
@@ -278,7 +302,7 @@ export default function WorksShow({ project, related }: Props) {
 
             <div className="case-back-wrap">
                 <Link href="/works" className="case-back">
-                    Back To All Works
+                    {template.backLabel}
                 </Link>
             </div>
 
@@ -289,14 +313,14 @@ export default function WorksShow({ project, related }: Props) {
                         className="case-lightbox"
                         role="dialog"
                         aria-modal="true"
-                        aria-label="Image preview"
+                        aria-label={template.lightboxLabel}
                         onClick={() => setLightbox(null)}
                     >
                         <button
                             ref={closeRef}
                             type="button"
                             className="case-lightbox-close"
-                            aria-label="Close image preview"
+                            aria-label={template.closeLabel}
                             onClick={() => setLightbox(null)}
                         >
                             <CloseIcon />

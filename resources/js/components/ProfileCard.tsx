@@ -1,4 +1,5 @@
 import { useRef, type PointerEvent } from 'react';
+import { focalPosition, type ImageData } from '../types';
 
 export type Profile = {
     name: string;
@@ -6,7 +7,7 @@ export type Profile = {
     ghostBottom: string;
     role: string;
     badge: string;
-    photo: { src: string; alt: string };
+    photo: ImageData;
 };
 
 export default function ProfileCard({ profile }: { profile: Profile }) {
@@ -42,7 +43,13 @@ export default function ProfileCard({ profile }: { profile: Profile }) {
             <div className="profile-card-media">
                 <div className="profile-photo-frame">
                     <div className="tilt-container">
-                        <img ref={imageRef} src={profile.photo.src} alt={profile.photo.alt} className="tilt-image" />
+                        <img
+                            ref={imageRef}
+                            src={profile.photo.src}
+                            alt={profile.photo.alt}
+                            style={{ objectPosition: focalPosition(profile.photo) }}
+                            className="tilt-image"
+                        />
                     </div>
                 </div>
                 <div className="profile-name-overlay">{profile.name}</div>

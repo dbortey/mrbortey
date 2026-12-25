@@ -13,6 +13,7 @@ func TestWorksIndexListsProjects(t *testing.T) {
 	client.Get("/works").
 		AssertOK().
 		AssertInertia("Works/Index").
+		AssertProp("meta.title", "Works – mrbortey").
 		AssertPropCount("projects", 5).
 		AssertProp("projects.0.slug", "einheit").
 		AssertProp("projects.0.title", "Einheit").
@@ -37,6 +38,8 @@ func TestWorksShowRendersProjectAndRelated(t *testing.T) {
 		AssertInertia("Works/Show").
 		AssertProp("project.slug", "einheit").
 		AssertProp("project.title", "Einheit").
+		AssertProp("project.cover.src", "/images/works/einheit.webp").
+		AssertProp("template.goalsLabel", "Goals").
 		AssertProp("project.role", "Designer").
 		AssertProp("project.siteUrl", "https://einheit.co/").
 		AssertPropCount("project.goals", 3).

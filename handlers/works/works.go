@@ -1,6 +1,8 @@
 package works
 
 import (
+	"encoding/json"
+	"errors"
 	"net/http"
 	"path/filepath"
 
@@ -22,7 +24,12 @@ func loader(r *web.Request) *content.Loader {
 }
 
 func Index(r *web.Request) *web.Response {
-	projects, err := loader(r).Projects()
+	l := loader(r)
+	page, err := l.Page("works")
+	if err != nil {
+		return web.Fail(err)
+	}
+	projects, err := l.Projects()
 	if err != nil {
 		return web.Fail(err)
 	}
@@ -32,19 +39,35 @@ func Index(r *web.Request) *web.Response {
 		cards[i] = Card{Slug: project.Slug, Title: project.Title, Cover: project.Cover.Src}
 	}
 
-	return inertia.Render("Works/Index", inertia.Props{"projects": cards})
+	return inertia.Render("Works/Index", inertia.Props{"meta": page.Meta, "projects": cards})
 }
 
 func Show(r *web.Request) *web.Response {
 	l := loader(r)
-	slug := r.PathValue("slug")
+	page, err := l.Page("work")
+	if err != nil {
+		return web.Fail(err)
+	}
 
-	project, ok := l.Find(slug)
+	var template json.RawMessage
+	for _, section := range page.Sections {
+		if section.Type == "work-template" {
+			template = section.Content
+			break
+		}
+	}
+	if template == nil {
+		return web.Fail(errors.New("works: work page is missing the work-template section"))
+	}
+
+	project, ok := l.Find(r.PathValue("slug"))
 	if !ok {
 		return web.Abort(http.StatusNotFound)
 	}
 
-	related := l.Other(slug, 2)
-
-	return inertia.Render("Works/Show", inertia.Props{"project": project, "related": related})
+	return inertia.Render("Works/Show", inertia.Props{
+		"template": template,
+		"project":  project,
+		"related":  l.Other(project.Slug, 2),
+	})
 }

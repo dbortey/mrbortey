@@ -32,10 +32,15 @@ func TestStartProjectPageRenders(t *testing.T) {
 	client.Get("/start-project").
 		AssertOK().
 		AssertInertia("StartProject").
-		AssertPropCount("projects", 6).
-		AssertProp("projects.0.label", "Website").
-		AssertPropCount("budgets", 4).
-		AssertPropCount("timelines", 4)
+		AssertProp("meta.title", "Start Project – mrbortey").
+		AssertPropCount("sections", 2).
+		AssertProp("sections.0.type", "start-intro").
+		AssertProp("sections.0.content.title", "Start A Project").
+		AssertProp("sections.1.type", "start-form").
+		AssertPropCount("sections.1.content.projects", 6).
+		AssertProp("sections.1.content.projects.0.label", "Website").
+		AssertPropCount("sections.1.content.budgets", 4).
+		AssertPropCount("sections.1.content.timelines", 4)
 }
 
 func TestStartProjectSendsInquiry(t *testing.T) {
