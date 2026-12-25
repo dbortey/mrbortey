@@ -26,3 +26,4 @@ wp-export/
 analyze_export.py
 
 tests/visual/*.png
+/storage/editor
