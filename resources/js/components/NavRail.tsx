@@ -4,29 +4,33 @@ const items = [
     { label: 'Home', href: '/' },
     { label: 'Works', href: '/works' },
     { label: 'About Me', href: '/about' },
-    { label: 'Expertise', href: '/about#expertise' },
-    { label: 'Start A-Project', href: '/contact' },
+    { label: 'Start A-Project', href: '/start-project' },
 ];
 
 export default function NavRail() {
     const { url } = usePage();
 
     return (
-        <nav className="flex flex-col gap-4 p-6 mobile:w-14 mobile:shrink-0 mobile:gap-2 mobile:p-1">
-            {items.map((item) => {
-                const active = url === item.href || (item.href !== '/' && url.startsWith(item.href.split('#')[0]));
-                return (
-                    <Link
-                        key={item.label}
-                        href={item.href}
-                        className={`rounded-pill border-2 border-primary/60 px-4 py-3 mobile:border-accent/40 mobile:bg-primary-hover/30 text-center font-display text-sm transition-colors mobile:px-1 mobile:[writing-mode:vertical-rl] ${
-                            active ? 'bg-surface text-primary' : 'bg-primary text-surface hover:bg-primary-hover'
-                        }`}
-                    >
-                        {item.label}
-                    </Link>
-                );
-            })}
-        </nav>
+        <header className="site-header">
+            <nav className="site-nav" aria-label="Main navigation">
+                <div className="site-nav-links">
+                    {items.map((item) => {
+                        const base = item.href.split('#')[0];
+                        const active = base === '/' ? url === '/' : url === base || url.startsWith(`${base}?`);
+
+                        return (
+                            <Link
+                                key={item.label}
+                                href={item.href}
+                                aria-current={active ? 'page' : undefined}
+                                className={`nav-link${active ? ' nav-link--current' : ''}`}
+                            >
+                                <span className="nav-label">{item.label}</span>
+                            </Link>
+                        );
+                    })}
+                </div>
+            </nav>
+        </header>
     );
 }

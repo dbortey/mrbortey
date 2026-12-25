@@ -13,6 +13,12 @@ func TestAboutPageRenders(t *testing.T) {
 	client.Get("/about").
 		AssertOK().
 		AssertInertia("About").
-		AssertPropCount("testimonials", 3).
-		AssertProp("links.0.label", "Linkedin")
+		AssertProp("heading", "Some Context").
+		AssertPropCount("bio", 3).
+		AssertPropCount("testimonials", 2).
+		AssertProp("testimonials.0.author", "Fredrick").
+		AssertPropCount("expertise", 7).
+		AssertPropCount("life", 2).
+		AssertPropCount("socials", 3).
+		AssertProp("socials.1.label", "Linkedin")
 }

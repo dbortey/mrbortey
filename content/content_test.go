@@ -1,47 +1,41 @@
 package content_test
 
 import (
-	"os"
-	"path/filepath"
 	"testing"
 
 	"app/content"
 )
 
-func TestFindRejectsTraversal(t *testing.T) {
-	for _, slug := range []string{"../secret", "foo/bar", "..", "", "UPPER", "with space"} {
+func TestFindRejectsUnknownAndInvalidSlugs(t *testing.T) {
+	for _, slug := range []string{"../secret", "does-not-exist", "fish-afria", ""} {
 		if _, ok := content.Find(slug); ok {
 			t.Fatalf("slug %q must not resolve", slug)
 		}
 	}
 }
 
-func TestSkipsInvalidFrontMatter(t *testing.T) {
-	dir := t.TempDir()
+func TestAllRetainsDisplayOrder(t *testing.T) {
+	want := []string{"einheit", "my-escrow-africa", "melz-logistics", "kapitalpool", "fish-africa"}
+	projects := content.All()
 
-	good := "---\ntitle: Good Project\nyear: \"2025\"\nrole: [UI/UX]\ntools: [Figma]\ncover: /images/works/good.webp\nsummary: A good one.\n---\n\n## Overview\n\nBody text.\n"
-	bad := "---\ntitle: [unclosed\n---\nbody\n"
+	if len(projects) != len(want) {
+		t.Fatalf("expected %d projects, got %d", len(want), len(projects))
+	}
+	for i, slug := range want {
+		if projects[i].Slug != slug {
+			t.Fatalf("project %d: want %q, got %q", i, slug, projects[i].Slug)
+		}
+	}
+}
 
-	if err := os.WriteFile(filepath.Join(dir, "good-project.md"), []byte(good), 0o644); err != nil {
-		t.Fatal(err)
-	}
-	if err := os.WriteFile(filepath.Join(dir, "bad-project.md"), []byte(bad), 0o644); err != nil {
-		t.Fatal(err)
+func TestOtherReturnsFirstProjectsExcludingCurrent(t *testing.T) {
+	related := content.Other("einheit", 2)
+	if len(related) != 2 || related[0].Slug != "my-escrow-africa" || related[1].Slug != "melz-logistics" {
+		t.Fatalf("unexpected related projects for einheit: %+v", related)
 	}
 
-	t.Setenv("CONTENT_DIR", dir)
-
-	projects, err := content.All()
-	if err != nil {
-		t.Fatalf("All() error: %v", err)
-	}
-	if len(projects) != 1 {
-		t.Fatalf("expected 1 project, got %d", len(projects))
-	}
-	if projects[0].Slug != "good-project" || projects[0].Title != "Good Project" {
-		t.Fatalf("unexpected project: %+v", projects[0])
-	}
-	if projects[0].Body == "" {
-		t.Fatal("expected rendered markdown body")
+	related = content.Other("melz-logistics", 2)
+	if len(related) != 2 || related[0].Slug != "einheit" || related[1].Slug != "my-escrow-africa" {
+		t.Fatalf("unexpected related projects for melz-logistics: %+v", related)
 	}
 }

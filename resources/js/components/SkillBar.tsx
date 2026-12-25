@@ -1,11 +1,38 @@
+import { useEffect, useRef, useState } from 'react';
+
 export default function SkillBar({ label, value }: { label: string; value: number }) {
+    const ref = useRef<HTMLDivElement>(null);
+    const [visible, setVisible] = useState(false);
+
+    useEffect(() => {
+        const element = ref.current;
+        if (!element || typeof IntersectionObserver === 'undefined') {
+            setVisible(true);
+            return;
+        }
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                if (entries.some((entry) => entry.isIntersecting)) {
+                    setVisible(true);
+                    observer.disconnect();
+                }
+            },
+            { threshold: 0.4 },
+        );
+        observer.observe(element);
+        return () => observer.disconnect();
+    }, []);
+
     return (
-        <div className="grid grid-cols-[110px_1fr_44px] items-center gap-3 text-surface mobile:grid-cols-[90px_1fr_40px] mobile:gap-2">
-            <span className="text-sm italic">{label}</span>
-            <div className="h-3 rounded-full border border-accent bg-primary-dark">
-                <div className="h-full rounded-full bg-accent" style={{ width: `${value}%` }} />
+        <div ref={ref} className="skill-row">
+            <div className="skill-label">{label}</div>
+            <div className="skill-meter">
+                <div className="skill-track">
+                    <div className="skill-fill" style={{ width: `${visible ? value : 0}%` }} />
+                </div>
+                <div className="skill-value">{value}%</div>
             </div>
-            <span className="text-sm">{value}%</span>
         </div>
     );
 }

@@ -15,5 +15,8 @@ func TestHomePageRenders(t *testing.T) {
 		AssertInertia("Home").
 		AssertPropCount("skills", 3).
 		AssertProp("skills.0.label", "UI and UX").
-		AssertProp("skills.0.value", 93)
+		AssertProp("skills.0.value", 93).
+		AssertPropCount("logos", 5).
+		AssertPropCount("pills", 10).
+		AssertProp("whatsappTel", "0552166517")
 }

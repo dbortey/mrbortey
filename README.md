@@ -1,38 +1,57 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# MrBortey Portfolio
 
-## About Laravel
+Personal portfolio for David Bortey, built with Laravel for Go, Inertia v3, React, TypeScript and Tailwind CSS v4.
 
-Laravel for Go is a full-stack web framework built for ambitious applications. We believe building software should be a productive, rewarding experience from day one. Laravel gives you everything you need out of the box by handling the foundational pieces of modern web development, such as:
+## Pages
 
-- [Simple, fast routing engine](https://laravel.com/go/docs/routing).
-- Expressive [request validation](https://laravel.com/go/docs/validation).
-- Multiple back-ends for [session](https://laravel.com/go/docs/session) and [cache](https://laravel.com/go/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/go/docs/models).
-- Database agnostic [schema migrations](https://laravel.com/go/docs/migrations).
-- [Robust background job processing](https://laravel.com/go/docs/queues).
-- [Concurrent task management](https://laravel.com/go/docs/tasks).
-- [Durable, fault-tolerant workflows](https://laravel.com/go/docs/workflows).
-- [Real-time event broadcasting](https://laravel.com/go/docs/broadcasting).
-- Modern full-stack frontend integration with [Inertia](https://laravel.com/go/docs/inertia).
+- `/` — Home, skills, socials and the Mail Me form
+- `/about` — About Me, testimonials and social links
+- `/works` — Works list
+- `/works/{slug}` — Case studies (Einheit, My Escrow Africa, Melz Logistics, Kapital Pool, Fish Africa)
+- `/start-project` — Two-step project inquiry form
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Setup
 
-## Learning Laravel
+Requirements: Go 1.27+ and Node.js 22.18+ (or 24.11 / 26+).
 
-Laravel for Go has extensive and thorough [documentation](https://laravel.com/go/docs), making it a breeze to get started with the framework. If you're new to Laravel for Go, start with the [installation guide](https://laravel.com/go/docs/installation).
+```sh
+cp .env.example .env
+go run . key:generate
+go run . migrate
+npm install
+npm run build
+go run . serve --host=127.0.0.1 --port=8000
+```
 
-## Contributing
+The app uses SQLite at `storage/database.sqlite`. The file is created by
+`go run . migrate` and is not committed.
 
-We welcome bug reports and feature ideas as [issues](https://github.com/laravel/go/issues). This repository doesn't accept pull requests from outside contributors. Instead, once the Laravel team approves an issue, an agent makes the change and opens the pull request. To learn what makes a good issue and what happens after you open one, check out the [contribution guide](CONTRIBUTING.md).
+## Development
 
-## Code of Conduct
+```sh
+npm run dev
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+This runs the Go server with live reload, the queue worker and Vite together.
+You can also run `go run . serve` and `npm run dev:vite` in separate terminals.
 
-## Security Vulnerabilities
+## Checks
 
-Please review [our security policy](https://github.com/laravel/go/security/policy) on how to report security vulnerabilities.
+```sh
+go test ./...
+go vet ./...
+npm run types:check
+npm run check
+```
 
-## License
+With the app running on port 8000, the visual smoke check is:
 
-Laravel for Go is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```sh
+python tests/visual/shell.spec.py
+```
+
+## Content and assets
+
+Case studies and their screenshots live in `content/content.go` and
+`public/images/works/screens/`. Site images are in `public/images/`; fonts are
+self-hosted from `public/fonts/`.

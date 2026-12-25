@@ -18,6 +18,8 @@
 /public/hot
 /storage/framework/air
 /storage/framework/air-queue
+/storage/database.sqlite*
+/ThemeExport*.zip
 Thumbs.db
 
 wp-export/
