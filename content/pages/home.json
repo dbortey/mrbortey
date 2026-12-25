@@ -1,0 +1,96 @@
+{
+    "meta": { "title": "mrbortey" },
+    "sections": [
+        {
+            "type": "logos",
+            "variant": "default",
+            "visible": true,
+            "content": {
+                "logos": [
+                    { "src": "/images/main-logo.png" },
+                    { "src": "/images/FISH-AFRICA-Logo-p-500.png" },
+                    { "src": "/images/escrow-africa-logo-1.png" },
+                    { "src": "/images/icon.webp" },
+                    { "src": "/images/logo-mark.webp" }
+                ]
+            }
+        },
+        {
+            "type": "hero",
+            "variant": "default",
+            "visible": true,
+            "content": {
+                "heading": "David bortey. creates designs",
+                "lede": "I design and build beautifully simple things, and I love what I do.",
+                "skills": [
+                    { "label": "UI and UX", "value": 93 },
+                    { "label": "Front end", "value": 84 },
+                    { "label": "AI engineering", "value": 88 }
+                ],
+                "profile": {
+                    "name": "David",
+                    "ghostTop": "David",
+                    "ghostBottom": "bortey",
+                    "role": "Design Engineer",
+                    "badge": "AI-Powered",
+                    "photo": { "src": "/images/profile-shot.webp", "alt": "David Bortey" }
+                }
+            }
+        },
+        {
+            "type": "tickers",
+            "variant": "default",
+            "visible": true,
+            "content": {
+                "services": [
+                    "Website design/build",
+                    "Graphics Design",
+                    "Mobile app",
+                    "E-commerce website",
+                    "Video Editing"
+                ],
+                "words": [
+                    "Figma",
+                    "WordPress",
+                    "Illustrator",
+                    "After Effects",
+                    "Antigravity",
+                    "Claude",
+                    "Shopify",
+                    "Supabase"
+                ]
+            }
+        },
+        {
+            "type": "tech-pills",
+            "variant": "default",
+            "visible": true,
+            "content": {
+                "pills": [
+                    "Figma",
+                    "Wordpress",
+                    "Wordpress",
+                    "Supabase",
+                    "Shopify",
+                    "Claude",
+                    "Antigravity",
+                    "Wordpress",
+                    "Figma",
+                    "Supabase"
+                ]
+            }
+        },
+        {
+            "type": "contact-cards",
+            "variant": "default",
+            "visible": true,
+            "content": {
+                "mailTitle": "Mail Me",
+                "mailSuccess": "Thank you! Your submission has been received.",
+                "whatsappTitle": "WhatsApp Me",
+                "worksTitle": "See My Designs",
+                "worksCta": "My Works"
+            }
+        }
+    ]
+}

@@ -1,0 +1,294 @@
+[
+    {
+        "cover": {
+            "src": "/images/works/einheit.webp"
+        },
+        "deliverables": [
+            "– Full one‑page website design in Figma",
+            "– Clear typographic hierarchy with bold headings",
+            "– Minimal, conversion‑focused UI system",
+            "– Developer handoff package with assets and specs"
+        ],
+        "goals": [
+            "– Build a straightforward one‑page experience that feels effortless",
+            "– Use large display headings to make the message unmissable",
+            "– Keep the UI clean, modern, and free of clutter"
+        ],
+        "process": [
+            {
+                "emphasis": "90%",
+                "text": "The process was smooth and collaborative. I designed directly in Figma, refining typography and spacing to give Einheit’s brand a confident voice. Once approved, the designs were handed off to development without friction. The final site not only met the brief but performed impressively, driving conversions at 90%."
+            }
+        ],
+        "role": "Designer",
+        "roleText": "I shaped the visual direction in Figma, working hand‑in‑hand with the client to translate their vision into a polished interface.",
+        "screenshots": [
+            {
+                "height": 526,
+                "src": "/images/works/screens/einheit-1.webp",
+                "width": 1024
+            }
+        ],
+        "siteLabel": "einheit.co",
+        "siteUrl": "https://einheit.co/",
+        "slug": "einheit",
+        "title": "Einheit",
+        "tldr": {
+            "emphasis": "90% conversion rate",
+            "text": "A clean, bold one‑pager designed to convert. With oversized headings, crisp layout choices, and a focus on simplicity, Einheit’s site reached a 90% conversion rate."
+        }
+    },
+    {
+        "cover": {
+            "src": "/images/works/my-escrow-africa.webp"
+        },
+        "deliverables": [
+            "-Figma source file with financial UI design system and responsive layouts.",
+            "-Webflow project featuring clean CSS classes, components, and interactive flows.",
+            "-Exported production code bundle (HTML/CSS/JS/assets) ready for ecosystem integration.",
+            "-Integration guide detailing custom component handoff and future content updates."
+        ],
+        "goals": [
+            "-Clarify messaging so visitors immediately understand how escrow secures transactions and what next steps to take.",
+            "-Create a reusable Figma design system to support Escrow Africa’s multi-currency expansion and content growth.",
+            "-Ship a production Webflow build that perfectly matches the high-fidelity design and can be exported for internal developer integration.",
+            "-Prioritize accessibility, performance, and trust across local and global devices."
+        ],
+        "process": [
+            {
+                "text": "-Problem framed clearly: Distilled complex financial security concepts into a single, scannable value proposition that builds instant trust for both local clients and the African diaspora."
+            },
+            {
+                "text": "-Guided experience: Used a structured three-step information architecture (Agree, Secure, Verify) alongside progressive disclosure for pricing and FAQs to lead visitors seamlessly from curiosity to transactional trust."
+            },
+            {
+                "text": "-Execution and handoff: Cleanly translated the Figma design system into an optimized, maintainable Webflow build. Delivered a clean, exported production code bundle so the client’s engineering team could seamlessly embed the front-end into their secure escrow ecosystem."
+            }
+        ],
+        "role": "Designer & Developer",
+        "roleText": "Led end‑to‑end: Figma design system, interactive prototypes, Webflow implementation, and exported production code for client integration.",
+        "screenshots": [
+            {
+                "height": 529,
+                "src": "/images/works/screens/my-escrow-africa-1.webp",
+                "width": 1024
+            },
+            {
+                "height": 535,
+                "src": "/images/works/screens/my-escrow-africa-2.webp",
+                "width": 1024
+            },
+            {
+                "height": 527,
+                "src": "/images/works/screens/my-escrow-africa-3.webp",
+                "width": 1024
+            }
+        ],
+        "siteLabel": "myescrow.africa",
+        "siteUrl": "https://myescrow.africa/",
+        "slug": "my-escrow-africa",
+        "title": "My Escrow Africa",
+        "tldr": {
+            "emphasis": "84% of qualified visitors into clients",
+            "text": "Designed and built a mission‑driven website in Figma and Webflow that guided visitors through a clear problem → solution path, turning 84% of qualified visitors into clients."
+        }
+    },
+    {
+        "cover": {
+            "src": "/images/works/melz-logistics.webp"
+        },
+        "deliverables": [
+            "Figma source file with component library and responsive layouts.",
+            "Production WordPress site with reusable templates and block patterns.",
+            "Quote request flow optimized for minimal friction.",
+            "Trust elements: service areas, process steps, testimonials/logos.",
+            "Handoff docs for the client project manager: how to update content, swap hero CTAs, and add case studies.",
+            "Post‑launch support: quick iterations on headline/CTA copy with the PM to reach the 89% conversion target."
+        ],
+        "goals": [
+            "Clarify service offering so visitors immediately understand Melz’s freight forwarding and logistics capabilities.",
+            "Increase quote requests and leads by reducing friction between discovery and contact.",
+            "Build trust for first time shippers with clear credentials, service areas, and process explanations.",
+            "Deliver a maintainable WordPress site the client can update via their project manager.",
+            "Optimize for conversion across desktop and mobile with fast load times and clear CTAs."
+        ],
+        "process": [
+            {
+                "text": "Discovery & alignment: Worked with the client’s project manager to audit existing content, identify high value user intents (quote, track shipment, contact), and prioritize messaging that reduces hesitation."
+            },
+            {
+                "text": "Design in Figma: Created a focused information architecture and component library (hero, services, process, testimonials, contact) to make the value proposition scannable and the path to a quote obvious."
+            },
+            {
+                "text": "WordPress implementation: Built the site in WordPress, mapping Figma components to reusable templates and blocks so the client could update services and case studies without developer help."
+            },
+            {
+                "text": "Conversion optimization: Placed primary CTAs (Get a Quote / Contact) in the hero and repeated them at logical intervals; simplified the quote path to minimize fields and steps."
+            },
+            {
+                "text": "Trust & credibility: Highlighted service areas, client logos, and a clear process to reassure first‑time shippers and reduce perceived risk."
+            },
+            {
+                "text": "Collaboration & iteration: Ran quick A/B checks with the project manager on headline variants and CTA copy; iterated until the higher performing variants were stable."
+            },
+            {
+                "text": "Outcome & handoff: Delivered the WordPress site and a short maintenance guide; the client’s PM continued content updates while conversion remained high."
+            }
+        ],
+        "role": "Lead designer & developer",
+        "roleText": "Designed the UI/UX in Figma and implemented the site in WordPress; collaborated closely with the client’s project manager to align content, trust signals, and conversion goals.",
+        "screenshots": [
+            {
+                "height": 535,
+                "src": "/images/works/screens/melz-logistics-1.webp",
+                "width": 1024
+            },
+            {
+                "height": 506,
+                "src": "/images/works/screens/melz-logistics-2.webp",
+                "width": 1024
+            },
+            {
+                "height": 534,
+                "src": "/images/works/screens/melz-logistics-3.webp",
+                "width": 1024
+            }
+        ],
+        "siteLabel": "melzlogistics.com",
+        "siteUrl": "https://melzlogistics.com/",
+        "slug": "melz-logistics",
+        "title": "Melz Logistics",
+        "tldr": {
+            "emphasis": "89% conversion rate",
+            "text": "Designed and built Melz Logistics’ WordPress site to clearly communicate freight forwarding services and lead visitors to request quotes a conversion focused redesign that achieved an 89% conversion rate through tighter messaging, trust signals, and streamlined CTAs."
+        }
+    },
+    {
+        "cover": {
+            "src": "/images/works/kapitalpool.webp"
+        },
+        "deliverables": [
+            "Multi‑step member registration flow (responsive) with verification hooks.",
+            "Public landing page (responsive) that explains product, benefits, and trust signals.",
+            "Member portal (web) with account dashboard, savings plans, and transaction history.",
+            "Admin CMS for member management, plan configuration, and reporting.",
+            "Web app (PWA) for mobile web access.",
+            "Native Android app built in Android Studio.",
+            "Exported production code bundle and integration guide for embedding into the client’s systems. Figma source file with design system, components, and responsive specs.",
+            "Documentation: onboarding for admins, how to update content, and how to extend the registration flow."
+        ],
+        "goals": [
+            "Get members signed up fast: prioritize a multi‑step registration that captures verified members before building the rest of the site.",
+            "Deliver a maintainable CMS and admin portal: so the client can manage members, plans, and payouts.",
+            "Create a clear public site :that communicates trust and the savings product for first‑time online users.",
+            "Ship cross‑platform access: responsive web, web app, and native Android app.",
+            "Optimize for conversion and compliance: verification, secure data capture, and minimal friction."
+        ],
+        "linkInline": true,
+        "process": [
+            {
+                "text": "Start with registration: We launched the multi‑step member registration first to validate demand and capture members immediately; this reduced time‑to‑value and let the client begin onboarding before the full CMS and landing page were complete."
+            },
+            {
+                "text": "Design → Build loop: Designed components and flows in Figma, iterated quickly with prototypes, then implemented them in Webflow and custom code for the portal and CMS."
+            },
+            {
+                "text": "Member portal & CMS: Built an admin CMS for member management and a member portal with account overview, savings plans, and transaction history."
+            },
+            {
+                "text": "Web app and native Android app: Developed a progressive web app and a native Android app (Android Studio) so members could access accounts on mobile and offline‑capable contexts."
+            },
+            {
+                "text": "AI‑assisted engineering: Used Google Antigravity and Claude to accelerate engineering tasks (code scaffolding, data validation routines, and test generation) while keeping final implementation and security checks manual."
+            },
+            {
+                "text": "Performance & trust: Implemented verification flows, secure form handling, and lightweight UI to keep load times low and build trust for first‑time online savers."
+            },
+            {
+                "text": "Export & integration: Exported production code and provided integration notes so the client could embed the site and portal into their internal workflow."
+            }
+        ],
+        "role": "Lead product designer & engineer",
+        "roleText": "designed the UI/UX in Figma, built the public site and member portal in Webflow and custom code, implemented the admin CMS and multi‑step member registration flow, developed a web app and a native Android app (Android Studio), and exported/integrated production code for the client’s workflow.",
+        "screenshots": [
+            {
+                "height": 532,
+                "src": "/images/works/screens/kapitalpool-1.webp",
+                "width": 1024
+            },
+            {
+                "height": 549,
+                "src": "/images/works/screens/kapitalpool-2.webp",
+                "width": 1024
+            },
+            {
+                "height": 441,
+                "src": "/images/works/screens/kapitalpool-3.webp",
+                "width": 1024
+            }
+        ],
+        "siteLabel": "kapitalpool.com",
+        "siteUrl": "https://kapitalpool.com/",
+        "slug": "kapitalpool",
+        "title": "Kapital Pool",
+        "tldr": {
+            "emphasis": "~80%",
+            "text": "Designed and shipped KapitalPool’s first online presence: a conversion focused registration flow, member portal, admin CMS, web app, and native Android app. By prioritizing registration and removing friction, the product converted ~80% of qualified visitors into members."
+        }
+    },
+    {
+        "cover": {
+            "src": "/images/works/fish-africa.webp"
+        },
+        "deliverables": [
+            "– Figma source file with design system and responsive layouts.",
+            "– Webflow project with symbols, classes, and interactions.",
+            "– Exported production code bundle (HTML/CSS/JS/assets).",
+            "– Integration guide explaining embedding and content updates."
+        ],
+        "goals": [
+            "– Clarify messaging so visitors immediately understand purpose and next steps",
+            "– Create a reusable Figma design system for consistent content growth.",
+            "– Ship a production Webflow build that matches the design and can be exported for client integration.",
+            "– Prioritize accessibility and performance across devices."
+        ],
+        "linkInline": true,
+        "process": [
+            {
+                "text": "– Problem framed clearly: distilled the client’s goals and visitor needs into a single, scannable value proposition that set expectations immediately."
+            },
+            {
+                "text": "– Guided experience: used a prioritized information architecture, strong CTAs, and progressive disclosure to lead visitors from awareness to trust to action."
+            },
+            {
+                "text": "– Execution and handoff: translated the Figma design system into a maintainable Webflow build, optimized for accessibility and performance, and delivered exportable code so the client could embed the site into their workflow without friction."
+            }
+        ],
+        "role": "Designer & Developer",
+        "roleText": "Led end‑to‑end: Figma design system, interactive prototypes, Webflow implementation, and exported production code for client integration.",
+        "screenshots": [
+            {
+                "height": 503,
+                "src": "/images/works/screens/fish-africa-1.webp",
+                "width": 1024
+            },
+            {
+                "height": 454,
+                "src": "/images/works/screens/fish-africa-2.webp",
+                "width": 1024
+            },
+            {
+                "height": 457,
+                "src": "/images/works/screens/fish-africa-3.webp",
+                "width": 1024
+            }
+        ],
+        "siteLabel": "letsfish.africa",
+        "siteUrl": "https://letsfish.africa/",
+        "slug": "fish-africa",
+        "title": "Fish Africa",
+        "tldr": {
+            "text": "Designed and built a mission‑driven website in Figma and Webflow that guided visitors through a clear problem → solution path, turning 87% of qualified visitors into clients."
+        }
+    }
+]

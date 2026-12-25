@@ -1,0 +1,111 @@
+{
+    "meta": { "title": "About – mrbortey" },
+    "sections": [
+        {
+            "type": "bio",
+            "variant": "default",
+            "visible": true,
+            "content": {
+                "heading": "Some Context",
+                "paragraphs": [
+                    {
+                        "lead": "David Bortey ",
+                        "text": "is a self‑taught designer and occasional frontend developer based in Ghana."
+                    },
+                    {
+                        "text": "I work across diverse projects from in‑house initiatives to public platforms, schools, healthcare, and transit systems. My background blends creative and technical experiences: I studied software engineering, completed army boot camp, and explored User experience design, SEO, business founders and AI courses."
+                    },
+                    {
+                        "text": "I design logos and identity systems, build websites, conduct user research, and create mobile apps and graphic design. Each project is an opportunity to combine problem‑solving with visual storytelling."
+                    }
+                ]
+            }
+        },
+        {
+            "type": "testimonials",
+            "variant": "default",
+            "visible": true,
+            "content": {
+                "title": "Testimonials",
+                "items": [
+                    {
+                        "quote": [
+                            "David is a thoughtful, thorough, and patient IT and graphics guru that has been instrumental in the brand and web management for Heel the World for the past 5 years",
+                            "He has great communication skills, is persistent, solution oriented, reliable and the first person in the industry I would call on or recommend when working on a new project"
+                        ],
+                        "author": "Fredrick",
+                        "role": "CEO of Heel the world"
+                    },
+                    {
+                        "quote": [
+                            "I couldn't be happier with the website David built for me. From initial concepts to the final launch, his attention to detail, technical skills, and design sense were top notch. He took the time to understand my requirements, kept everything organized, and delivered a seamless, modern site, CMS and mobile app that functions flawlessly. Highly recommended to anyone looking to elevate their online presence!"
+                        ],
+                        "author": "Owusu",
+                        "role": "CEO of Kapitalpool"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "expertise",
+            "variant": "default",
+            "visible": true,
+            "content": {
+                "title": "Expertise",
+                "icons": [
+                    { "slug": "figma", "icon": { "src": "/images/Figma-Emblem.png", "alt": "Figma" } },
+                    {
+                        "slug": "antigravity",
+                        "icon": { "src": "/images/google-antigravity.webp", "alt": "Google Antigravity" }
+                    },
+                    { "slug": "supabase", "icon": { "src": "/images/supabase.webp", "alt": "Supabase" } },
+                    {
+                        "slug": "wordpress",
+                        "icon": { "src": "/images/WordPress_blue_logo.svg_.webp", "alt": "WordPress" }
+                    },
+                    {
+                        "slug": "shopify",
+                        "icon": { "src": "/images/shopify-logo-png_seeklogo-273895.png", "alt": "Shopify" }
+                    },
+                    { "slug": "webflow", "icon": { "src": "/images/webflow-icon.webp", "alt": "Webflow" } },
+                    { "slug": "claude", "icon": { "src": "/images/Claude_AI_symbol.svg_.webp", "alt": "Claude" } }
+                ]
+            }
+        },
+        {
+            "type": "life",
+            "variant": "default",
+            "visible": true,
+            "content": {
+                "cards": [
+                    {
+                        "title": "Work",
+                        "body": "Currently, I balance freelance design gigs with my day job as a security guard at Ghana Ports. Alongside that, I’m actively investing in my creative career path taking courses, sharpening my skills, and steadily building the foundation to transition fully back into design."
+                    },
+                    {
+                        "title": "Offline",
+                        "body": "When I’m off duty and not buried in projects, I recharge by diving into tech conferences, church activities, or simply unwinding with manga and video games. I also make time for the people who matter most family and friends because those moments keep me balanced and inspired."
+                    }
+                ]
+            }
+        },
+        {
+            "type": "socials",
+            "variant": "default",
+            "visible": true,
+            "content": {
+                "title": "Online",
+                "cards": [
+                    { "id": "whatsapp", "label": "WhatsApp", "value": "055 2166 517", "href": "tel:0552166517" },
+                    {
+                        "id": "linkedin",
+                        "label": "Linkedin",
+                        "value": "David Bortey",
+                        "href": "https://www.linkedin.com/in/davidborteydesigner?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                    },
+                    { "id": "github", "label": "Github", "value": "dbortey", "href": "https://github.com/dbortey" }
+                ]
+            }
+        }
+    ]
+}

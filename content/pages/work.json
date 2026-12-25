@@ -1,0 +1,20 @@
+{
+    "sections": [
+        {
+            "type": "work-template",
+            "variant": "default",
+            "visible": true,
+            "content": {
+                "tldrLabel": "TLDR~",
+                "goalsLabel": "Goals",
+                "processLabel": "How it went",
+                "deliverablesLabel": "Deliverables",
+                "relatedHeading": "Transform ideas into reality",
+                "backLabel": "Back To All Works",
+                "zoomLabel": "Zoom image",
+                "closeLabel": "Close image preview",
+                "lightboxLabel": "Image preview"
+            }
+        }
+    ]
+}

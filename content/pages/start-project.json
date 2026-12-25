@@ -1,0 +1,74 @@
+{
+    "meta": { "title": "Start Project – mrbortey" },
+    "sections": [
+        {
+            "type": "start-intro",
+            "variant": "default",
+            "visible": true,
+            "content": { "title": "Start A Project" }
+        },
+        {
+            "type": "start-form",
+            "variant": "default",
+            "visible": true,
+            "content": {
+                "successTitle": "Thank you! Your submission has been received.",
+                "generalError": "Please correct the highlighted fields and try again.",
+                "labels": {
+                    "name": "Name",
+                    "email": "Email",
+                    "phone": "Phone",
+                    "business": "Business name",
+                    "project": "Select your Project",
+                    "budget": "Select your budget",
+                    "timeline": "Timeline",
+                    "description": "Project description",
+                    "next": "Next",
+                    "back": "Back",
+                    "submit": "Let's Start"
+                },
+                "placeholders": {
+                    "name": "johndoe",
+                    "email": "john@doe.com",
+                    "phone": "030 1000 100",
+                    "business": "Type company name here",
+                    "project": "Please choose an option",
+                    "budget": "Please choose your budget",
+                    "timeline": "Please choose preferred timeline",
+                    "description": "Tell me something about this project."
+                },
+                "errorMessages": {
+                    "name": "Name is required.",
+                    "emailRequired": "Email is required.",
+                    "emailInvalid": "Enter a valid email address.",
+                    "phone": "Phone is required.",
+                    "business": "Company name is required.",
+                    "project": "Select a project type.",
+                    "budget": "Select a budget.",
+                    "timeline": "Select a timeline.",
+                    "description": "Description must be 5000 characters or fewer."
+                },
+                "projects": [
+                    { "value": "website", "label": "Website" },
+                    { "value": "branding", "label": "Branding" },
+                    { "value": "front-end-only", "label": "Front-end Only" },
+                    { "value": "wordpress", "label": "Wordpress" },
+                    { "value": "mobile-app", "label": "Mobile App" },
+                    { "value": "user-interface-design", "label": "User interface Design" }
+                ],
+                "budgets": [
+                    { "value": "less-than-$200", "label": "less than $200" },
+                    { "value": "$200 - $1,000", "label": "$200 - $1,000" },
+                    { "value": "$1,000 - $10,000", "label": "$1,000 - $10,000" },
+                    { "value": "more-than-$10,000", "label": "More than $10,000" }
+                ],
+                "timelines": [
+                    { "value": "1-week", "label": "1 Week" },
+                    { "value": "1-month", "label": "1 Month" },
+                    { "value": "3-months", "label": "3 Months" },
+                    { "value": "employment", "label": "Employment" }
+                ]
+            }
+        }
+    ]
+}

@@ -1,0 +1,429 @@
+{
+    "version": 1,
+    "tokens": {
+        "file": "resources/css/app.css",
+        "groups": [
+            {
+                "label": "Brand colors",
+                "tokens": [
+                    { "name": "--m-primary", "label": "Primary", "kind": "color" },
+                    { "name": "--m-off-white", "label": "Off-white", "kind": "color" },
+                    { "name": "--m-transparent-black", "label": "Transparent black", "kind": "color" },
+                    { "name": "--m-900", "label": "Primary 900", "kind": "color" },
+                    { "name": "--m-accent", "label": "Accent", "kind": "color" },
+                    { "name": "--m-accent-light", "label": "Accent light", "kind": "color" },
+                    { "name": "--m-primary-50", "label": "Primary 50%", "kind": "color" },
+                    { "name": "--m-border-primary", "label": "Border primary", "kind": "color" },
+                    { "name": "--m-border-darker", "label": "Border darker", "kind": "color" },
+                    { "name": "--m-border-gray", "label": "Border gray", "kind": "color" },
+                    { "name": "--m-border-primsecond", "label": "Border secondary", "kind": "color" },
+                    { "name": "--m-error", "label": "Error", "kind": "color" }
+                ]
+            },
+            {
+                "label": "Typography",
+                "tokens": [
+                    {
+                        "name": "--m-font-base",
+                        "label": "Display font",
+                        "kind": "font-family",
+                        "options": ["'Coda', 'Couria'", "'Inter', sans-serif"]
+                    },
+                    {
+                        "name": "--m-font-paragraph",
+                        "label": "Body font",
+                        "kind": "font-family",
+                        "options": ["'Inter', sans-serif", "'Coda', 'Couria'"]
+                    },
+                    { "name": "--m-fs-s", "label": "Size S", "kind": "dimension" },
+                    { "name": "--m-fs-m", "label": "Size M", "kind": "dimension" },
+                    { "name": "--m-fs-l", "label": "Size L", "kind": "dimension" },
+                    { "name": "--m-fs-xl", "label": "Size XL", "kind": "dimension" },
+                    { "name": "--m-fs-2xl", "label": "Size 2XL", "kind": "dimension" },
+                    { "name": "--m-fs-3xl", "label": "Size 3XL", "kind": "dimension" },
+                    { "name": "--m-fs-5xl", "label": "Size 5XL", "kind": "dimension" },
+                    { "name": "--m-fs-7xl", "label": "Size 7XL", "kind": "dimension" },
+                    { "name": "--m-fs-9xl", "label": "Size 9XL", "kind": "dimension" }
+                ]
+            },
+            {
+                "label": "Spacing",
+                "tokens": [
+                    { "name": "--m-sp-3xs", "label": "Space 3XS", "kind": "dimension" },
+                    { "name": "--m-sp-2xs", "label": "Space 2XS", "kind": "dimension" },
+                    { "name": "--m-sp-xs", "label": "Space XS", "kind": "dimension" },
+                    { "name": "--m-sp-s", "label": "Space S", "kind": "dimension" },
+                    { "name": "--m-sp-m", "label": "Space M", "kind": "dimension" },
+                    { "name": "--m-sp-l", "label": "Space L", "kind": "dimension" },
+                    { "name": "--m-sp-xl", "label": "Space XL", "kind": "dimension" },
+                    { "name": "--m-sp-2xl", "label": "Space 2XL", "kind": "dimension" }
+                ]
+            },
+            {
+                "label": "Effects",
+                "tokens": [
+                    { "name": "--m-corner-gradient", "label": "Corner gradient", "kind": "gradient" },
+                    { "name": "--m-fill-gradient", "label": "Fill gradient", "kind": "gradient" },
+                    { "name": "--m-button-shadow", "label": "Button shadow", "kind": "shadow" }
+                ]
+            }
+        ]
+    },
+    "pages": {
+        "home": {
+            "label": "Home",
+            "path": "/",
+            "file": "pages/home.json",
+            "slots": [
+                { "key": "top", "label": "Top band" },
+                { "key": "hero", "label": "Hero stack" },
+                { "key": "connect", "label": "Connect" }
+            ],
+            "sections": [
+                {
+                    "type": "logos",
+                    "label": "Client logos",
+                    "slot": "top",
+                    "variants": ["default"],
+                    "fields": [
+                        {
+                            "key": "logos",
+                            "label": "Logos",
+                            "kind": "list",
+                            "item": { "kind": "image", "alt": false, "focal": false }
+                        }
+                    ]
+                },
+                {
+                    "type": "hero",
+                    "label": "Hero",
+                    "slot": "hero",
+                    "variants": ["default"],
+                    "fields": [
+                        { "key": "heading", "label": "Heading", "kind": "text" },
+                        { "key": "lede", "label": "Tagline", "kind": "textarea" },
+                        {
+                            "key": "skills",
+                            "label": "Skill bars",
+                            "kind": "list",
+                            "item": {
+                                "fields": [
+                                    { "key": "label", "label": "Label", "kind": "text" },
+                                    { "key": "value", "label": "Value (%)", "kind": "number", "min": 0, "max": 100 }
+                                ]
+                            }
+                        },
+                        {
+                            "key": "profile",
+                            "label": "Profile card",
+                            "kind": "group",
+                            "fields": [
+                                { "key": "name", "label": "Name overlay", "kind": "text" },
+                                { "key": "ghostTop", "label": "Ghost text (top)", "kind": "text" },
+                                { "key": "ghostBottom", "label": "Ghost text (bottom)", "kind": "text" },
+                                { "key": "role", "label": "Role", "kind": "text" },
+                                { "key": "badge", "label": "Badge", "kind": "text" },
+                                { "key": "photo", "label": "Photo", "kind": "image", "focal": true }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "tickers",
+                    "label": "Tickers",
+                    "slot": "hero",
+                    "variants": ["default"],
+                    "fields": [
+                        { "key": "services", "label": "Service words", "kind": "list", "item": { "kind": "string" } },
+                        { "key": "words", "label": "Tool words", "kind": "list", "item": { "kind": "string" } }
+                    ]
+                },
+                {
+                    "type": "tech-pills",
+                    "label": "Tech pills",
+                    "slot": "hero",
+                    "variants": ["default"],
+                    "fields": [{ "key": "pills", "label": "Pills", "kind": "list", "item": { "kind": "string" } }]
+                },
+                {
+                    "type": "contact-cards",
+                    "label": "Contact cards",
+                    "slot": "connect",
+                    "variants": ["default"],
+                    "fields": [
+                        { "key": "mailTitle", "label": "Mail card title", "kind": "text" },
+                        { "key": "mailSuccess", "label": "Mail success message", "kind": "textarea" },
+                        { "key": "whatsappTitle", "label": "WhatsApp card title", "kind": "text" },
+                        { "key": "worksTitle", "label": "Works card title", "kind": "text" },
+                        { "key": "worksCta", "label": "Works card button", "kind": "text" }
+                    ]
+                }
+            ]
+        },
+        "about": {
+            "label": "About",
+            "path": "/about",
+            "file": "pages/about.json",
+            "sections": [
+                {
+                    "type": "bio",
+                    "label": "Intro & bio",
+                    "variants": ["default"],
+                    "fields": [
+                        { "key": "heading", "label": "Heading", "kind": "text" },
+                        {
+                            "key": "paragraphs",
+                            "label": "Bio paragraphs",
+                            "kind": "list",
+                            "item": {
+                                "fields": [
+                                    { "key": "lead", "label": "Lead-in (bold)", "kind": "text" },
+                                    { "key": "text", "label": "Text", "kind": "textarea" }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "testimonials",
+                    "label": "Testimonials",
+                    "variants": ["default"],
+                    "fields": [
+                        { "key": "title", "label": "Title", "kind": "text" },
+                        {
+                            "key": "items",
+                            "label": "Testimonials",
+                            "kind": "list",
+                            "item": {
+                                "fields": [
+                                    {
+                                        "key": "quote",
+                                        "label": "Quote paragraphs",
+                                        "kind": "list",
+                                        "item": { "kind": "string" }
+                                    },
+                                    { "key": "author", "label": "Author", "kind": "text" },
+                                    { "key": "role", "label": "Role", "kind": "text" }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "expertise",
+                    "label": "Expertise",
+                    "variants": ["default"],
+                    "fields": [
+                        { "key": "title", "label": "Title", "kind": "text" },
+                        {
+                            "key": "icons",
+                            "label": "Expertise icons",
+                            "kind": "list",
+                            "item": {
+                                "fields": [{ "key": "icon", "label": "Icon", "kind": "image", "focal": false }]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "life",
+                    "label": "Life cards",
+                    "variants": ["default"],
+                    "fields": [
+                        {
+                            "key": "cards",
+                            "label": "Cards",
+                            "kind": "list",
+                            "item": {
+                                "fields": [
+                                    { "key": "title", "label": "Title", "kind": "text" },
+                                    { "key": "body", "label": "Body", "kind": "textarea" }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "socials",
+                    "label": "Online / socials",
+                    "variants": ["default"],
+                    "fields": [
+                        { "key": "title", "label": "Title", "kind": "text" },
+                        {
+                            "key": "cards",
+                            "label": "Links",
+                            "kind": "list",
+                            "item": {
+                                "fields": [
+                                    { "key": "label", "label": "Label", "kind": "text" },
+                                    { "key": "value", "label": "Value", "kind": "text" },
+                                    { "key": "href", "label": "Link", "kind": "url" }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        "works": {
+            "label": "Works",
+            "path": "/works",
+            "file": "pages/works.json",
+            "sections": []
+        },
+        "work": {
+            "label": "Work detail (template)",
+            "path": "/works",
+            "file": "pages/work.json",
+            "sections": [
+                {
+                    "type": "work-template",
+                    "label": "Case study labels",
+                    "variants": ["default"],
+                    "fields": [
+                        { "key": "tldrLabel", "label": "TLDR heading", "kind": "text" },
+                        { "key": "goalsLabel", "label": "Goals heading", "kind": "text" },
+                        { "key": "processLabel", "label": "Process heading", "kind": "text" },
+                        { "key": "deliverablesLabel", "label": "Deliverables heading", "kind": "text" },
+                        { "key": "relatedHeading", "label": "Related heading", "kind": "text" },
+                        { "key": "backLabel", "label": "Back link", "kind": "text" },
+                        { "key": "zoomLabel", "label": "Zoom button label", "kind": "text" },
+                        { "key": "closeLabel", "label": "Close preview label", "kind": "text" },
+                        { "key": "lightboxLabel", "label": "Preview dialog label", "kind": "text" }
+                    ]
+                }
+            ]
+        },
+        "start-project": {
+            "label": "Start A Project",
+            "path": "/start-project",
+            "file": "pages/start-project.json",
+            "sections": [
+                {
+                    "type": "start-intro",
+                    "label": "Intro",
+                    "variants": ["default"],
+                    "fields": [{ "key": "title", "label": "Title", "kind": "text" }]
+                },
+                {
+                    "type": "start-form",
+                    "label": "Project form",
+                    "variants": ["default"],
+                    "fields": [
+                        { "key": "successTitle", "label": "Success message", "kind": "textarea" },
+                        { "key": "generalError", "label": "General error message", "kind": "textarea" },
+                        {
+                            "key": "labels",
+                            "label": "Field labels",
+                            "kind": "group",
+                            "fields": [
+                                { "key": "name", "label": "Name", "kind": "text" },
+                                { "key": "email", "label": "Email", "kind": "text" },
+                                { "key": "phone", "label": "Phone", "kind": "text" },
+                                { "key": "business", "label": "Business", "kind": "text" },
+                                { "key": "project", "label": "Project select", "kind": "text" },
+                                { "key": "budget", "label": "Budget select", "kind": "text" },
+                                { "key": "timeline", "label": "Timeline select", "kind": "text" },
+                                { "key": "description", "label": "Description", "kind": "text" },
+                                { "key": "next", "label": "Next button", "kind": "text" },
+                                { "key": "back", "label": "Back button", "kind": "text" },
+                                { "key": "submit", "label": "Submit button", "kind": "text" }
+                            ]
+                        },
+                        {
+                            "key": "placeholders",
+                            "label": "Placeholders",
+                            "kind": "group",
+                            "fields": [
+                                { "key": "name", "label": "Name", "kind": "text" },
+                                { "key": "email", "label": "Email", "kind": "text" },
+                                { "key": "phone", "label": "Phone", "kind": "text" },
+                                { "key": "business", "label": "Business", "kind": "text" },
+                                { "key": "project", "label": "Project select", "kind": "text" },
+                                { "key": "budget", "label": "Budget select", "kind": "text" },
+                                { "key": "timeline", "label": "Timeline select", "kind": "text" },
+                                { "key": "description", "label": "Description", "kind": "text" }
+                            ]
+                        },
+                        {
+                            "key": "errorMessages",
+                            "label": "Validation messages",
+                            "kind": "group",
+                            "fields": [
+                                { "key": "name", "label": "Name required", "kind": "text" },
+                                { "key": "emailRequired", "label": "Email required", "kind": "text" },
+                                { "key": "emailInvalid", "label": "Email invalid", "kind": "text" },
+                                { "key": "phone", "label": "Phone required", "kind": "text" },
+                                { "key": "business", "label": "Business required", "kind": "text" },
+                                { "key": "project", "label": "Project required", "kind": "text" },
+                                { "key": "budget", "label": "Budget required", "kind": "text" },
+                                { "key": "timeline", "label": "Timeline required", "kind": "text" },
+                                { "key": "description", "label": "Description too long", "kind": "text" }
+                            ]
+                        },
+                        {
+                            "key": "projects",
+                            "label": "Project options",
+                            "kind": "list",
+                            "item": {
+                                "fields": [
+                                    { "key": "value", "label": "Value", "kind": "text" },
+                                    { "key": "label", "label": "Label", "kind": "text" }
+                                ]
+                            }
+                        },
+                        {
+                            "key": "budgets",
+                            "label": "Budget options",
+                            "kind": "list",
+                            "item": {
+                                "fields": [
+                                    { "key": "value", "label": "Value", "kind": "text" },
+                                    { "key": "label", "label": "Label", "kind": "text" }
+                                ]
+                            }
+                        },
+                        {
+                            "key": "timelines",
+                            "label": "Timeline options",
+                            "kind": "list",
+                            "item": {
+                                "fields": [
+                                    { "key": "value", "label": "Value", "kind": "text" },
+                                    { "key": "label", "label": "Label", "kind": "text" }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "works": {
+        "label": "Works",
+        "fields": [
+            { "key": "title", "label": "Title", "kind": "text" },
+            { "key": "siteUrl", "label": "Website URL", "kind": "url" },
+            { "key": "siteLabel", "label": "Website label", "kind": "text" },
+            { "key": "linkInline", "label": "Show link inline", "kind": "boolean" },
+            { "key": "role", "label": "Role", "kind": "text" },
+            { "key": "roleText", "label": "Role description", "kind": "textarea" },
+            { "key": "tldr", "label": "TL;DR", "kind": "highlight-paragraph" },
+            { "key": "goals", "label": "Goals", "kind": "list", "item": { "kind": "string" } },
+            {
+                "key": "process",
+                "label": "How it went",
+                "kind": "list",
+                "item": { "kind": "highlight-paragraph" }
+            },
+            { "key": "cover", "label": "Cover image", "kind": "image", "alt": false, "focal": true },
+            {
+                "key": "screenshots",
+                "label": "Screenshots",
+                "kind": "list",
+                "item": { "kind": "image", "alt": false, "focal": false, "dims": true }
+            },
+            { "key": "deliverables", "label": "Deliverables", "kind": "list", "item": { "kind": "string" } }
+        ]
+    }
+}

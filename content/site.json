@@ -1,0 +1,9 @@
+{
+    "nav": [
+        { "label": "Home", "href": "/" },
+        { "label": "Works", "href": "/works" },
+        { "label": "About Me", "href": "/about" },
+        { "label": "Start A-Project", "href": "/start-project" }
+    ],
+    "contact": { "whatsapp": "552166517", "whatsappTel": "0552166517" }
+}
