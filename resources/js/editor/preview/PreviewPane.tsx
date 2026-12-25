@@ -11,12 +11,25 @@ const PREVIEW_HEIGHT = 900;
 type Props = {
     url: string;
     reloadKey: number;
+    tokens: Record<string, string>;
 };
 
-export default function PreviewPane({ url, reloadKey }: Props) {
+export default function PreviewPane({ url, reloadKey, tokens }: Props) {
     const [viewport, setViewport] = useState(1440);
     const [paneWidth, setPaneWidth] = useState(0);
     const paneRef = useRef<HTMLDivElement>(null);
+    const iframeRef = useRef<HTMLIFrameElement>(null);
+
+    function applyTokens() {
+        const document = iframeRef.current?.contentDocument;
+        if (!document) {
+            return;
+        }
+        const root = document.documentElement;
+        for (const [name, value] of Object.entries(tokens)) {
+            root.style.setProperty(name, value);
+        }
+    }
 
     useEffect(() => {
         const element = paneRef.current;
@@ -29,6 +42,10 @@ export default function PreviewPane({ url, reloadKey }: Props) {
         observer.observe(element);
         return () => observer.disconnect();
     }, []);
+
+    useEffect(() => {
+        applyTokens();
+    });
 
     const scale = paneWidth > 0 ? Math.min(1, paneWidth / viewport) : 1;
 
@@ -69,6 +86,7 @@ export default function PreviewPane({ url, reloadKey }: Props) {
                     style={{ width: viewport * scale, height: PREVIEW_HEIGHT * scale }}
                 >
                     <iframe
+                        ref={iframeRef}
                         key={`${url}-${reloadKey}`}
                         src={url}
                         title="Page preview"
@@ -79,6 +97,7 @@ export default function PreviewPane({ url, reloadKey }: Props) {
                             transform: `scale(${scale})`,
                             transformOrigin: 'top left',
                         }}
+                        onLoad={applyTokens}
                     />
                 </div>
             </div>

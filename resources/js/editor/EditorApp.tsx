@@ -1,8 +1,11 @@
 import { useMemo, useState } from 'react';
 import { api } from './api';
 import { EditorContext } from './context';
+import DesignPanel from './panels/DesignPanel';
+import GlobalPanel from './panels/GlobalPanel';
 import HistoryDialog from './panels/HistoryDialog';
 import PagesPanel from './panels/PagesPanel';
+import WorksPanel from './panels/WorksPanel';
 import PreviewPane from './preview/PreviewPane';
 import type { EditorState, PageDoc, ProjectDoc, SiteDoc } from './types';
 
@@ -27,6 +30,7 @@ export default function EditorApp({ initialState }: { initialState: EditorState 
         const names = Object.keys(initialState.schema.pages);
         return names.includes('home') ? 'home' : (names[0] ?? '');
     });
+    const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
     const [reloadKey, setReloadKey] = useState(0);
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -57,7 +61,8 @@ export default function EditorApp({ initialState }: { initialState: EditorState 
 
     const previewUrl = useMemo(() => {
         if (tab === 'works') {
-            const slug = works[0]?.slug;
+            const slug =
+                selectedSlug && works.some((project) => project.slug === selectedSlug) ? selectedSlug : works[0]?.slug;
             return slug ? `/works/${slug}` : '/works';
         }
         if (tab === 'pages') {
@@ -68,7 +73,7 @@ export default function EditorApp({ initialState }: { initialState: EditorState 
             return baseline.schema.pages[pageName]?.path ?? '/';
         }
         return '/';
-    }, [baseline.schema.pages, pageName, tab, works]);
+    }, [baseline.schema.pages, pageName, selectedSlug, tab, works]);
 
     const contextValue = useMemo(
         () => ({
@@ -184,14 +189,22 @@ export default function EditorApp({ initialState }: { initialState: EditorState 
                                 onChange={(name, doc) => setPages((current) => ({ ...current, [name]: doc }))}
                             />
                         )}
-                        {tab !== 'pages' && (
-                            <p className="text-xs text-slate-400">
-                                {TABS.find((entry) => entry.key === tab)?.label} panel coming next.
-                            </p>
+                        {tab === 'works' && (
+                            <WorksPanel
+                                schema={baseline.schema}
+                                works={works}
+                                onChange={setWorks}
+                                selectedSlug={selectedSlug}
+                                onSelect={setSelectedSlug}
+                            />
                         )}
+                        {tab === 'design' && (
+                            <DesignPanel schema={baseline.schema} tokens={tokens} onChange={setTokens} />
+                        )}
+                        {tab === 'global' && <GlobalPanel site={site} onChange={setSite} />}
                     </aside>
                     <main className="min-w-0 flex-1">
-                        <PreviewPane url={previewUrl} reloadKey={reloadKey} />
+                        <PreviewPane url={previewUrl} reloadKey={reloadKey} tokens={baseline.tokens} />
                     </main>
                 </div>
                 {historyTarget && (
