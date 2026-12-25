@@ -1,6 +1,15 @@
 import { useRef, type PointerEvent } from 'react';
 
-export default function ProfileCard() {
+export type Profile = {
+    name: string;
+    ghostTop: string;
+    ghostBottom: string;
+    role: string;
+    badge: string;
+    photo: { src: string; alt: string };
+};
+
+export default function ProfileCard({ profile }: { profile: Profile }) {
     const imageRef = useRef<HTMLImageElement>(null);
 
     function handlePointerMove(event: PointerEvent<HTMLDivElement>) {
@@ -24,25 +33,25 @@ export default function ProfileCard() {
     return (
         <div className="profile-card" onPointerMove={handlePointerMove} onPointerLeave={handlePointerLeave}>
             <span className="profile-ghost profile-ghost--david" aria-hidden="true">
-                David
+                {profile.ghostTop}
             </span>
             <span className="profile-ghost profile-ghost--bortey" aria-hidden="true">
-                bortey
+                {profile.ghostBottom}
             </span>
 
             <div className="profile-card-media">
                 <div className="profile-photo-frame">
                     <div className="tilt-container">
-                        <img ref={imageRef} src="/images/profile-shot.webp" alt="David Bortey" className="tilt-image" />
+                        <img ref={imageRef} src={profile.photo.src} alt={profile.photo.alt} className="tilt-image" />
                     </div>
                 </div>
-                <div className="profile-name-overlay">David</div>
+                <div className="profile-name-overlay">{profile.name}</div>
             </div>
 
             <div className="profile-details">
-                <div className="profile-role">Design Engineer</div>
+                <div className="profile-role">{profile.role}</div>
                 <div className="profile-badge">
-                    <span>AI-Powered</span>
+                    <span>{profile.badge}</span>
                 </div>
             </div>
         </div>

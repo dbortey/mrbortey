@@ -1,14 +1,9 @@
 import { Link, usePage } from '@inertiajs/react';
-
-const items = [
-    { label: 'Home', href: '/' },
-    { label: 'Works', href: '/works' },
-    { label: 'About Me', href: '/about' },
-    { label: 'Start A-Project', href: '/start-project' },
-];
+import type { Site } from '../types';
 
 export default function NavRail() {
-    const { url } = usePage();
+    const { url, props } = usePage<{ site: Site }>();
+    const items = props.site.nav;
 
     return (
         <header className="site-header">
