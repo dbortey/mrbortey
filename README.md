@@ -50,6 +50,30 @@ With the app running on port 8000, the visual smoke check is:
 python tests/visual/shell.spec.py
 ```
 
+## Hosting
+
+The site is deployed on Vercel as a static Vite build plus a Go serverless
+function:
+
+- `vercel.json` configures the build and routes every non-static request to
+  `api/index.go`.
+- `api/index.go` initializes `laravel.New` once per function instance and
+  serves the application.
+- Vercel builds the Go function from the root `go.mod`.
+- Production uses encrypted cookie sessions and an in-memory cache, so no
+  SQLite or other persistent filesystem is required.
+- `content/` JSON files are embedded in the Go binary for runtime loads when
+  the content directory is not present.
+- Email uses the custom SMTP transport in `mails/smtp.go`; configure
+  `MAIL_MAILER=smtp`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`,
+  `MAIL_PASSWORD`, and `MAIL_FROM_ADDRESS` in the Vercel environment.
+- Required Vercel environment variables are listed in
+  `.env.production.example`; set the real values in the Vercel project, never
+  in Git.
+
+The `mrbortey.switgh.com` DNS record is managed in the Cloudflare `switgh.com`
+zone.
+
 ## Content and assets
 
 Case studies and their screenshots live in `content/content.go` and

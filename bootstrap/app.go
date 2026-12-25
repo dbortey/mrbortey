@@ -14,6 +14,7 @@ import (
 	"app/content"
 	"app/database/migrations"
 	"app/database/schema"
+	"app/mails"
 	"app/models"
 	"app/resources"
 	"app/routes"
@@ -35,6 +36,16 @@ func Options() laravel.Options {
 		Migrations: migrations.All,
 		Schema:     schema.Dumps,
 		Services:   laravel.BuildServices(services.New),
+		Register: func(app *laravel.Registrar) error {
+			env := app.Env()
+			app.Mailer("smtp", mails.SMTP{
+				Host:     env.String("MAIL_HOST"),
+				Port:     env.Int("MAIL_PORT", 587),
+				Username: env.String("MAIL_USERNAME"),
+				Password: env.String("MAIL_PASSWORD"),
+			})
+			return nil
+		},
 	}
 }
 

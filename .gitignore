@@ -27,3 +27,5 @@ analyze_export.py
 
 tests/visual/*.png
 /storage/editor
+/.vercel
+/vercel.json.bak

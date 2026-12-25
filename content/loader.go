@@ -3,6 +3,7 @@ package content
 import (
 	"encoding/json"
 	"fmt"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -10,9 +11,18 @@ import (
 
 type Loader struct {
 	Dir string
+	FS  fs.FS
 }
 
-func New(dir string) *Loader { return &Loader{Dir: dir} }
+func New(dir string) *Loader {
+	if dir == "" {
+		return &Loader{FS: embeddedFiles}
+	}
+	if info, err := os.Stat(dir); err != nil || !info.IsDir() {
+		return &Loader{FS: embeddedFiles}
+	}
+	return &Loader{Dir: dir}
+}
 
 var (
 	slugPattern = regexp.MustCompile(`^[a-z0-9]+(?:-[a-z0-9]+)*$`)
@@ -20,7 +30,13 @@ var (
 )
 
 func (l *Loader) read(rel string, into any) error {
-	b, err := os.ReadFile(filepath.Join(l.Dir, filepath.FromSlash(rel)))
+	var b []byte
+	var err error
+	if l.FS != nil {
+		b, err = fs.ReadFile(l.FS, filepath.ToSlash(rel))
+	} else {
+		b, err = os.ReadFile(filepath.Join(l.Dir, filepath.FromSlash(rel)))
+	}
 	if err != nil {
 		return err
 	}

@@ -11,6 +11,26 @@ import (
 
 func load() *content.Loader { return content.New(".") }
 
+func TestLoadsEmbeddedContentWhenDirectoryIsMissing(t *testing.T) {
+	loader := content.New(filepath.Join(t.TempDir(), "missing"))
+
+	page, err := loader.Page("home")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if page.Meta.Title != "mrbortey" {
+		t.Fatalf("page title %q", page.Meta.Title)
+	}
+
+	site, err := loader.Site()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(site.Nav) != 4 {
+		t.Fatalf("got %d nav items", len(site.Nav))
+	}
+}
+
 func TestLoadsSiteNavAndContact(t *testing.T) {
 	site, err := load().Site()
 	if err != nil {
