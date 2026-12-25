@@ -11,6 +11,7 @@ import (
 	"go.laravel.com/web"
 
 	"app/handlers/about"
+	"app/handlers/editor"
 	"app/handlers/home"
 	"app/handlers/homemail"
 	"app/handlers/startproject"
@@ -32,6 +33,19 @@ func Web(route *routing.Router, cfg *config.Config) {
 	route.Post("/start-project", startproject.Store).
 		Name("start-project.store").
 		Middleware(middleware.Throttle{Limit: rate.Per(5, time.Minute)})
+
+	if cfg.App.Env == config.Local {
+		local := web.MiddlewareFunc(editor.Local)
+		route.Get("/editor", editor.Page).Name("editor").Middleware(local)
+		route.Get("/editor/api/state", editor.State).Middleware(local)
+		route.Put("/editor/api/site", editor.SaveSite).Middleware(local)
+		route.Put("/editor/api/pages/{page}", editor.SavePage).Middleware(local)
+		route.Put("/editor/api/works", editor.SaveWorks).Middleware(local)
+		route.Put("/editor/api/tokens", editor.SaveTokens).Middleware(local)
+		route.Post("/editor/api/media", editor.UploadMedia).Middleware(local)
+		route.Get("/editor/api/history/{target}", editor.History).Middleware(local)
+		route.Post("/editor/api/history/{target}/restore", editor.Restore).Middleware(local)
+	}
 
 	route.Fallback(func(*web.Request) *web.Response {
 		return web.Abort(http.StatusNotFound)

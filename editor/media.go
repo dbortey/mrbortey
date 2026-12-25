@@ -19,7 +19,7 @@ var imageExtensions = map[string]bool{
 }
 
 func (w Workspace) Images() ([]string, error) {
-	var images []string
+	images := []string{}
 	err := filepath.WalkDir(w.ImagesDir, func(path string, entry fs.DirEntry, err error) error {
 		if err != nil {
 			if os.IsNotExist(err) {

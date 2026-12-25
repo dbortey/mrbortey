@@ -1,6 +1,7 @@
 package editor
 
 import (
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -12,6 +13,9 @@ import (
 const maxSnapshots = 20
 
 var snapshotIDPattern = regexp.MustCompile(`^\d{8}-\d{6}-\d{3}$`)
+
+// ErrInvalidSnapshot reports a snapshot id that is not in the generated format.
+var ErrInvalidSnapshot = errors.New("editor: invalid snapshot id")
 
 type Snapshot struct {
 	ID       string    `json:"id"`
@@ -82,7 +86,7 @@ func (w Workspace) SnapshotBytes(target string, id string) ([]byte, error) {
 		return nil, err
 	}
 	if !snapshotIDPattern.MatchString(id) {
-		return nil, fmt.Errorf("editor: invalid snapshot id %q", id)
+		return nil, fmt.Errorf("%w: %q", ErrInvalidSnapshot, id)
 	}
 	return os.ReadFile(filepath.Join(w.BackupsDir, target, id))
 }
