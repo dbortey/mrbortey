@@ -1,5 +1,8 @@
 {
-    "meta": { "title": "Start Project – mrbortey" },
+    "meta": {
+        "title": "Start Project – mrbortey",
+        "description": "Start a project with David Bortey. Share your goals, budget, and timeline for a website, branding, mobile app, or product design."
+    },
     "sections": [
         {
             "type": "start-intro",

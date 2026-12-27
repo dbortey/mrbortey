@@ -11,6 +11,41 @@ import (
 
 func load() *content.Loader { return content.New(".") }
 
+func TestPreloadIncludesAllPagesAndImages(t *testing.T) {
+	preload, err := load().Preload()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(preload.Pages) != 9 {
+		t.Fatalf("got %d preload pages: %v", len(preload.Pages), preload.Pages)
+	}
+	wantPages := []string{"/", "/about", "/works", "/start-project", "/works/einheit", "/works/fish-africa"}
+	for _, want := range wantPages {
+		found := false
+		for _, page := range preload.Pages {
+			if page == want {
+				found = true
+				break
+			}
+		}
+		if !found {
+			t.Fatalf("preload pages missing %q: %v", want, preload.Pages)
+		}
+	}
+	for _, want := range []string{"/images/works/einheit.webp", "/images/works/screens/fish-africa-1.webp", "/images/start-success.gif"} {
+		found := false
+		for _, image := range preload.Images {
+			if image == want {
+				found = true
+				break
+			}
+		}
+		if !found {
+			t.Fatalf("preload images missing %q", want)
+		}
+	}
+}
+
 func TestLoadsEmbeddedContentWhenDirectoryIsMissing(t *testing.T) {
 	loader := content.New(filepath.Join(t.TempDir(), "missing"))
 

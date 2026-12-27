@@ -7,7 +7,8 @@ import (
 )
 
 type PageMeta struct {
-	Title string `json:"title"`
+	Title       string `json:"title"`
+	Description string `json:"description,omitempty"`
 }
 
 type Section struct {

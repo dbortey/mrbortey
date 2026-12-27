@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import type { ReactNode } from 'react';
 import SiteLayout from '../../layouts/SiteLayout';
 
@@ -13,10 +13,9 @@ type Props = {
     projects: Project[];
 };
 
-export default function WorksIndex({ meta, projects }: Props) {
+export default function WorksIndex({ projects }: Props) {
     return (
         <section className="works">
-            <Head title={meta.title} />
             <div className="works-loop">
                 <div className="works-grid">
                     {projects.map((project) => (

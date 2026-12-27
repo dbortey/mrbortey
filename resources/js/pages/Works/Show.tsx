@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import SiteLayout from '../../layouts/SiteLayout';
@@ -149,7 +149,6 @@ export default function WorksShow({ project, related, template }: Props) {
 
     return (
         <article className="case-study">
-            <Head title={`${project.title} – mrbortey`} />
             <section className="case-hero">
                 <div className="case-hero-media" aria-hidden="true">
                     <img

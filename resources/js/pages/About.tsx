@@ -1,4 +1,3 @@
-import { Head } from '@inertiajs/react';
 import type { ReactNode } from 'react';
 import SiteLayout from '../layouts/SiteLayout';
 import SectionList from '../sections/SectionList';
@@ -9,10 +8,9 @@ type Props = {
     sections: PageSection[];
 };
 
-export default function About({ meta, sections }: Props) {
+export default function About({ sections }: Props) {
     return (
         <div className="about-page">
-            <Head title={meta.title} />
             <SectionList sections={sections} />
         </div>
     );

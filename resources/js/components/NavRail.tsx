@@ -17,6 +17,7 @@ export default function NavRail() {
                             <Link
                                 key={item.label}
                                 href={item.href}
+                                prefetch="mount"
                                 aria-current={active ? 'page' : undefined}
                                 className={`nav-link${active ? ' nav-link--current' : ''}`}
                             >

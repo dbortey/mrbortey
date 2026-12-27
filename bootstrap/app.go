@@ -22,6 +22,7 @@ import (
 	"app/models"
 	"app/resources"
 	"app/routes"
+	"app/seo"
 	"app/services"
 )
 
@@ -41,6 +42,7 @@ func Options() laravel.Options {
 			m.Web.Append(auth.Session[models.User]{})
 			m.Web.Append(inertia.Middleware{Share: share, ErrorPage: "Error"})
 		},
+		Head:       seo.HeadConfig(),
 		Views:      resources.Views,
 		Drivers:    []db.Driver{sqlite.Driver},
 		Migrations: migrations.All,
@@ -98,9 +100,15 @@ func envHost(name string) string {
 
 func share(r *web.Request) (inertia.Props, error) {
 	cfg := config.From(r)
-	site, err := content.New(filepath.Join(cfg.App.BasePath, "content")).Site()
+	loader := content.New(filepath.Join(cfg.App.BasePath, "content"))
+	site, err := loader.Site()
 	if err != nil {
 		return nil, err
 	}
-	return inertia.Props{"site": site}, nil
+	preload, err := loader.Preload()
+	if err != nil {
+		return nil, err
+	}
+	seo.MergeSiteSchemas(r, loader)
+	return inertia.Props{"site": site, "preload": preload}, nil
 }

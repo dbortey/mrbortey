@@ -1,5 +1,8 @@
 {
-    "meta": { "title": "About – mrbortey" },
+    "meta": {
+        "title": "About – mrbortey",
+        "description": "Meet David Bortey — a Ghana-based designer and developer working across brand identity, UI/UX, websites, mobile apps, and AI-powered products."
+    },
     "sections": [
         {
             "type": "bio",

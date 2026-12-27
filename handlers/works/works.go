@@ -11,6 +11,7 @@ import (
 	"go.laravel.com/web"
 
 	"app/content"
+	"app/seo"
 )
 
 type Card struct {
@@ -39,6 +40,7 @@ func Index(r *web.Request) *web.Response {
 		cards[i] = Card{Slug: project.Slug, Title: project.Title, Cover: project.Cover.Src}
 	}
 
+	seo.ApplyPage(r, page)
 	return inertia.Render("Works/Index", inertia.Props{"meta": page.Meta, "projects": cards})
 }
 
@@ -65,6 +67,7 @@ func Show(r *web.Request) *web.Response {
 		return web.Abort(http.StatusNotFound)
 	}
 
+	seo.ApplyWork(r, project)
 	return inertia.Render("Works/Show", inertia.Props{
 		"template": template,
 		"project":  project,

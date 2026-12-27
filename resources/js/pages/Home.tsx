@@ -1,4 +1,3 @@
-import { Head } from '@inertiajs/react';
 import type { ReactNode } from 'react';
 import SiteLayout from '../layouts/SiteLayout';
 import SectionList from '../sections/SectionList';
@@ -15,10 +14,9 @@ function inSlot(sections: PageSection[], slot: string) {
     return sections.filter((section) => types.includes(section.type));
 }
 
-export default function Home({ meta, sections }: Props) {
+export default function Home({ sections }: Props) {
     return (
         <section className="home-section">
-            <Head title={meta.title} />
             <SectionList sections={inSlot(sections, 'top')} />
             <div className="home-content">
                 <div className="home-hero-row">

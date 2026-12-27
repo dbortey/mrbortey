@@ -8,6 +8,7 @@ import (
 	"go.laravel.com/web"
 
 	"app/content"
+	"app/seo"
 )
 
 func Show(r *web.Request) *web.Response {
@@ -15,5 +16,6 @@ func Show(r *web.Request) *web.Response {
 	if err != nil {
 		return web.Fail(err)
 	}
+	seo.ApplyPage(r, page)
 	return inertia.Render("Home", inertia.Props{"meta": page.Meta, "sections": page.Sections})
 }

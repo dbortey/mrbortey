@@ -15,6 +15,7 @@ import (
 
 	"app/content"
 	"app/mails"
+	"app/seo"
 )
 
 type Option struct {
@@ -31,6 +32,7 @@ func Show(r *web.Request) *web.Response {
 	if err != nil {
 		return web.Fail(err)
 	}
+	seo.ApplyPage(r, page)
 	return inertia.Render("StartProject", inertia.Props{"meta": page.Meta, "sections": page.Sections})
 }
 

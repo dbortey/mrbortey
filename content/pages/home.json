@@ -1,5 +1,8 @@
 {
-    "meta": { "title": "mrbortey" },
+    "meta": {
+        "title": "mrbortey",
+        "description": "David Bortey is a designer and front-end developer in Ghana crafting bold websites, brand identities, mobile apps, and digital products."
+    },
     "sections": [
         {
             "type": "logos",
