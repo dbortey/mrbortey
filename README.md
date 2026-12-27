@@ -67,6 +67,10 @@ function:
 - SEO metadata is rendered server-side with the framework head package:
   per-page titles, descriptions, canonical URLs, Open Graph/Twitter tags,
   JSON-LD (`seo/seo.go`), plus `/robots.txt` and `/sitemap.xml`.
+- AI search friendliness: `/llms.txt` provides a concise site guide,
+  `/llms-full.txt` exposes the full page and case-study copy, `robots.txt`
+  explicitly allows search and AI crawlers, and the server head includes
+  `Person`, `WebSite`, `WebPage`, `CreativeWork` and breadcrumb JSON-LD.
 - On the first full page load a branded loading screen covers the site while
   the frontend prefetches every page, page chunk, content image and font
   through Inertia prefetching (`resources/js/preload.ts`).

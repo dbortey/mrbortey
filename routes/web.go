@@ -14,6 +14,7 @@ import (
 	"app/handlers/editor"
 	"app/handlers/home"
 	"app/handlers/homemail"
+	"app/handlers/llms"
 	"app/handlers/robots"
 	"app/handlers/sitemap"
 	"app/handlers/startproject"
@@ -34,6 +35,8 @@ func Web(route *routing.Router, cfg *config.Config) {
 	route.Get("/start-project", startproject.Show).Name("start-project")
 	route.Get("/robots.txt", robots.Show).Name("robots")
 	route.Get("/sitemap.xml", sitemap.Show).Name("sitemap")
+	route.Get("/llms.txt", llms.Show).Name("llms")
+	route.Get("/llms-full.txt", llms.Full).Name("llms.full")
 	route.Post("/start-project", startproject.Store).
 		Name("start-project.store").
 		Middleware(middleware.Throttle{Limit: rate.Per(5, time.Minute)})

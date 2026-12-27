@@ -23,6 +23,7 @@ func HeadConfig() head.Config {
 			SiteName:      SiteName,
 			Type:          "website",
 			Canonical:     head.CurrentURL(),
+			Robots:        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
 			TwitterCard:   "summary_large_image",
 			Images: []head.Image{
 				{
@@ -121,20 +122,82 @@ func ApplyWork(r *web.Request, project content.Project) {
 
 func MergeSiteSchemas(r *web.Request, loader *content.Loader) {
 	base := requestBaseURL(r)
+	person := jsonld.Thing{
+		"@type": "Person",
+		"name":  "David Bortey",
+		"url":   base + "/",
+		"image": base + "/images/profile-shot.webp",
+	}
+	if home, err := loader.Page("home"); err == nil {
+		if description := strings.TrimSpace(home.Meta.Description); description != "" {
+			person["description"] = description
+		}
+		if role, topics := homeProfile(home); role != "" || len(topics) > 0 {
+			if role != "" {
+				person["jobTitle"] = role
+			}
+			if len(topics) > 0 {
+				person["knowsAbout"] = topics
+			}
+		}
+	}
+	if links := socialLinks(loader); len(links) > 0 {
+		person["sameAs"] = links
+	}
+
 	head.Merge(r, head.Head{
 		Schemas: []head.Schema{
-			jsonld.Person{
-				Name:   "David Bortey",
-				URL:    base + "/",
-				Image:  base + "/images/profile-shot.webp",
-				SameAs: socialLinks(loader),
-			},
+			person,
 			jsonld.WebSite{
 				Name: SiteName,
 				URL:  base + "/",
 			},
 		},
 	})
+}
+
+func homeProfile(page content.Page) (string, []string) {
+	var hero struct {
+		Skills []struct {
+			Label string `json:"label"`
+		} `json:"skills"`
+		Profile struct {
+			Role string `json:"role"`
+		} `json:"profile"`
+	}
+	var tickers struct {
+		Services []string `json:"services"`
+	}
+	for _, section := range page.Sections {
+		if !section.Visible {
+			continue
+		}
+		switch section.Type {
+		case "hero":
+			_ = json.Unmarshal(section.Content, &hero)
+		case "tickers":
+			_ = json.Unmarshal(section.Content, &tickers)
+		}
+	}
+
+	seen := map[string]bool{}
+	topics := make([]string, 0, len(hero.Skills)+len(tickers.Services))
+	add := func(value string) {
+		value = strings.TrimSpace(value)
+		if value == "" || seen[value] {
+			return
+		}
+		seen[value] = true
+		topics = append(topics, value)
+	}
+	for _, skill := range hero.Skills {
+		add(skill.Label)
+	}
+	for _, service := range tickers.Services {
+		add(service)
+	}
+
+	return strings.TrimSpace(hero.Profile.Role), topics
 }
 
 func absoluteURL(r *web.Request, path string) string {

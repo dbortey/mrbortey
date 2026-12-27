@@ -21,6 +21,7 @@ func TestHomeHasServerRenderedSEOHead(t *testing.T) {
 		AssertMeta("og:title", "mrbortey").
 		AssertMeta("og:description", homeDescription).
 		AssertMeta("og:type", "website").
+		AssertMeta("robots", "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1").
 		AssertMeta("twitter:card", "summary_large_image").
 		AssertLink("canonical", "http://example.com/").
 		AssertSchema("Person").
@@ -65,7 +66,9 @@ func TestRobotsAndSitemap(t *testing.T) {
 		AssertOK().
 		AssertHeader("Content-Type", "text/plain; charset=utf-8").
 		AssertSee("User-agent: *").
-		AssertSee("Sitemap: https://mrbortey.switgh.com/sitemap.xml")
+		AssertSee("User-agent: GPTBot").
+		AssertSee("Sitemap: https://mrbortey.switgh.com/sitemap.xml").
+		AssertSee("llms.txt")
 
 	client.Get("/sitemap.xml").
 		AssertOK().
@@ -73,4 +76,21 @@ func TestRobotsAndSitemap(t *testing.T) {
 		AssertSee("<loc>https://mrbortey.switgh.com/</loc>").
 		AssertSee("<loc>https://mrbortey.switgh.com/works/einheit</loc>").
 		AssertSee("<loc>https://mrbortey.switgh.com/start-project</loc>")
+
+	client.Get("/llms.txt").
+		AssertOK().
+		AssertHeader("Content-Type", "text/plain; charset=utf-8").
+		AssertSee("# mrbortey").
+		AssertSee("[Einheit](https://mrbortey.switgh.com/works/einheit)").
+		AssertSee("https://mrbortey.switgh.com/llms-full.txt")
+
+	client.Get("/llms-full.txt").
+		AssertOK().
+		AssertHeader("Content-Type", "text/plain; charset=utf-8").
+		AssertSee("# mrbortey — Full Content").
+		AssertSee("David bortey. creates designs").
+		AssertSee("Some Context").
+		AssertSee("### Einheit").
+		AssertSee("90% conversion rate").
+		AssertSee("Project types: Website, Branding")
 }
