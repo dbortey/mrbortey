@@ -64,6 +64,12 @@ function:
   SQLite or other persistent filesystem is required.
 - `content/` JSON files are embedded in the Go binary for runtime loads when
   the content directory is not present.
+- SEO metadata is rendered server-side with the framework head package:
+  per-page titles, descriptions, canonical URLs, Open Graph/Twitter tags,
+  JSON-LD (`seo/seo.go`), plus `/robots.txt` and `/sitemap.xml`.
+- On the first full page load a branded loading screen covers the site while
+  the frontend prefetches every page, page chunk, content image and font
+  through Inertia prefetching (`resources/js/preload.ts`).
 - Email uses the custom SMTP transport in `mails/smtp.go`; configure
   `MAIL_MAILER=smtp`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`,
   `MAIL_PASSWORD`, and `MAIL_FROM_ADDRESS` in the Vercel environment.

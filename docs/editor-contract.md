@@ -18,7 +18,10 @@ Design tokens live in `resources/css/app.css` inside the `:root` block (`--m-*` 
 
 ```json
 {
-    "meta": { "title": "About – mrbortey" },
+    "meta": {
+        "title": "About – mrbortey",
+        "description": "Meet David Bortey — a Ghana-based designer and developer working across brand identity, UI/UX, websites, mobile apps, and AI-powered products."
+    },
     "sections": [
         {
             "type": "bio",
@@ -30,7 +33,8 @@ Design tokens live in `resources/css/app.css` inside the `:root` block (`--m-*` 
 }
 ```
 
-- `meta.title` is the browser tab title (`<Head title={meta.title} />`).
+- `meta.title` is the full browser tab and social title, rendered on the server by `seo.ApplyPage` into `<title>` and Open Graph/Twitter tags.
+- `meta.description` is the search and social preview description, rendered on the server into `<meta name="description">`, Open Graph and Twitter tags.
 - `sections` order is render order. The editor can toggle `visible` and reorder sections **within their layout slot**.
 - `content` is an object matching the section's `fields` in `schema.json`. Keys that are not declared as fields (for example `expertise[].slug`, `socials[].id`) stay in the JSON untouched and must be preserved by components.
 - `visible` and `variant` are always written by the editor; treat a missing `visible` as `true` and a missing `variant` as `"default"`.
@@ -45,7 +49,6 @@ function inSlot(sections: PageSection[], slot: string) {
 }
 
 <section className="home-section">
-    <Head title={meta.title} />
     <SectionList sections={inSlot(sections, 'top')} />
     <div className="home-content">
         <div className="home-hero-row">
@@ -121,6 +124,7 @@ Saves validate the raw JSON against the schema, then atomically write the raw by
 ## Rules for site code
 
 - Copy lives in `content/**/*.json`, never hardcoded in TSX or Go handlers. Handlers load the page JSON via `content.New(filepath.Join(config.From(r).App.BasePath, "content")).Page("<page>")` and render `{"meta", "sections"}`.
+- Handlers call `seo.ApplyPage` (or `seo.ApplyWork` for case studies) before rendering so titles, descriptions, canonical URLs, social tags and JSON-LD are present in the server HTML; page components do not render `<Head>` titles.
 - Components render from section content and keep non-editable keys (classes hooks like `expertise-icon--<slug>` and layout wrappers) in code.
 - Styling reads `--m-*` tokens, not literal colors of its own.
 

@@ -13,6 +13,7 @@
 /.zed
 /app
 /app.exe
+/app.exe~
 /bootstrap/ssr
 /node_modules
 /public/build
