@@ -124,18 +124,20 @@ func TestValidateRejectsUnknownPageAndBadJSON(t *testing.T) {
 }
 
 func TestValidateWorks(t *testing.T) {
-	valid := []byte(`[{"slug":"einheit","title":"Einheit","cover":{"src":"/images/a.webp"},"screenshots":[{"src":"/images/s.webp","width":10,"height":10}]}]`)
+	valid := []byte(`[{"slug":"einheit","title":"Einheit","cover":{"src":"/images/a.webp"},"showcase":[{"src":"/images/h.webp","width":10,"height":10}],"stats":[{"value":"90%","label":"Conversion rate"}],"stack":["Figma"],"screenshots":[{"src":"/images/s.webp","width":10,"height":10}]}]`)
 	if err := editor.ValidateDocument(miniSchema(), "works", valid); err != nil {
 		t.Fatal(err)
 	}
 
 	cases := map[string]string{
-		"not an array":      `{"slug":"einheit"}`,
-		"bad slug":          `[{"slug":"../secret","title":"X","cover":{"src":"/a.webp"}}]`,
-		"duplicate slug":    `[{"slug":"a","title":"A","cover":{"src":"/a.webp"}},{"slug":"a","title":"B","cover":{"src":"/b.webp"}}]`,
-		"empty title":       `[{"slug":"a","title":"","cover":{"src":"/a.webp"}}]`,
-		"cover without src": `[{"slug":"a","title":"A","cover":{}}]`,
-		"shot without dims": `[{"slug":"a","title":"A","cover":{"src":"/a.webp"},"screenshots":[{"src":"/s.webp","width":10}]}]`,
+		"not an array":          `{"slug":"einheit"}`,
+		"bad slug":              `[{"slug":"../secret","title":"X","cover":{"src":"/a.webp"}}]`,
+		"duplicate slug":        `[{"slug":"a","title":"A","cover":{"src":"/a.webp"}},{"slug":"a","title":"B","cover":{"src":"/b.webp"}}]`,
+		"empty title":           `[{"slug":"a","title":"","cover":{"src":"/a.webp"}}]`,
+		"cover without src":     `[{"slug":"a","title":"A","cover":{}}]`,
+		"showcase without src":  `[{"slug":"a","title":"A","cover":{"src":"/a.webp"},"showcase":[{"src":"","width":10,"height":10}]}]`,
+		"showcase without dims": `[{"slug":"a","title":"A","cover":{"src":"/a.webp"},"showcase":[{"src":"/h.webp","width":10}]}]`,
+		"shot without dims":     `[{"slug":"a","title":"A","cover":{"src":"/a.webp"},"screenshots":[{"src":"/s.webp","width":10}]}]`,
 	}
 	for name, doc := range cases {
 		if err := editor.ValidateDocument(miniSchema(), "works", []byte(doc)); err == nil {

@@ -68,6 +68,11 @@ func validateWorks(raw []byte) error {
 		Cover struct {
 			Src string `json:"src"`
 		} `json:"cover"`
+		Showcase []struct {
+			Src    string   `json:"src"`
+			Width  *float64 `json:"width"`
+			Height *float64 `json:"height"`
+		} `json:"showcase"`
 		Screenshots []struct {
 			Src    string   `json:"src"`
 			Width  *float64 `json:"width"`
@@ -92,6 +97,15 @@ func validateWorks(raw []byte) error {
 		}
 		if strings.TrimSpace(project.Cover.Src) == "" {
 			return fmt.Errorf("%s.cover.src must not be empty", path)
+		}
+		for j, image := range project.Showcase {
+			imagePath := fmt.Sprintf("%s.showcase[%d]", path, j)
+			if strings.TrimSpace(image.Src) == "" {
+				return fmt.Errorf("%s.src must not be empty", imagePath)
+			}
+			if image.Width == nil || *image.Width <= 0 || image.Height == nil || *image.Height <= 0 {
+				return fmt.Errorf("%s must have positive width and height", imagePath)
+			}
 		}
 		for j, shot := range project.Screenshots {
 			shotPath := fmt.Sprintf("%s.screenshots[%d]", path, j)

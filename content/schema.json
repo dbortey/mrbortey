@@ -283,11 +283,21 @@
                     "fields": [
                         { "key": "tldrLabel", "label": "TLDR heading", "kind": "text" },
                         { "key": "goalsLabel", "label": "Goals heading", "kind": "text" },
+                        { "key": "overviewLabel", "label": "Overview heading", "kind": "text" },
+                        { "key": "detailsLabel", "label": "Details heading", "kind": "text" },
+                        { "key": "roleLabel", "label": "Role label", "kind": "text" },
                         { "key": "processLabel", "label": "Process heading", "kind": "text" },
                         { "key": "deliverablesLabel", "label": "Deliverables heading", "kind": "text" },
+                        { "key": "stackLabel", "label": "Stack label", "kind": "text" },
+                        { "key": "timelineLabel", "label": "Timeline label", "kind": "text" },
+                        { "key": "liveLabel", "label": "Live site button", "kind": "text" },
+                        { "key": "figmaLabel", "label": "Figma button", "kind": "text" },
                         { "key": "relatedHeading", "label": "Related heading", "kind": "text" },
                         { "key": "backLabel", "label": "Back link", "kind": "text" },
                         { "key": "zoomLabel", "label": "Zoom button label", "kind": "text" },
+                        { "key": "prevLabel", "label": "Previous slide label", "kind": "text" },
+                        { "key": "nextLabel", "label": "Next slide label", "kind": "text" },
+                        { "key": "slideLabel", "label": "Slide button label prefix", "kind": "text" },
                         { "key": "closeLabel", "label": "Close preview label", "kind": "text" },
                         { "key": "lightboxLabel", "label": "Preview dialog label", "kind": "text" }
                     ]
@@ -405,10 +415,27 @@
             { "key": "title", "label": "Title", "kind": "text" },
             { "key": "siteUrl", "label": "Website URL", "kind": "url" },
             { "key": "siteLabel", "label": "Website label", "kind": "text" },
-            { "key": "linkInline", "label": "Show link inline", "kind": "boolean" },
+            { "key": "cover", "label": "Cover image", "kind": "image", "alt": false, "focal": true },
+            {
+                "key": "showcase",
+                "label": "Showcase images (slider order)",
+                "kind": "list",
+                "item": { "kind": "image", "alt": false, "focal": true, "dims": true }
+            },
             { "key": "role", "label": "Role", "kind": "text" },
             { "key": "roleText", "label": "Role description", "kind": "textarea" },
             { "key": "tldr", "label": "TL;DR", "kind": "highlight-paragraph" },
+            {
+                "key": "stats",
+                "label": "Stats (first is the header badge, the rest form the stat strip)",
+                "kind": "list",
+                "item": {
+                    "fields": [
+                        { "key": "value", "label": "Value", "kind": "text" },
+                        { "key": "label", "label": "Label", "kind": "text" }
+                    ]
+                }
+            },
             { "key": "goals", "label": "Goals", "kind": "list", "item": { "kind": "string" } },
             {
                 "key": "process",
@@ -416,14 +443,16 @@
                 "kind": "list",
                 "item": { "kind": "highlight-paragraph" }
             },
-            { "key": "cover", "label": "Cover image", "kind": "image", "alt": false, "focal": true },
             {
                 "key": "screenshots",
                 "label": "Screenshots",
                 "kind": "list",
                 "item": { "kind": "image", "alt": false, "focal": false, "dims": true }
             },
-            { "key": "deliverables", "label": "Deliverables", "kind": "list", "item": { "kind": "string" } }
+            { "key": "deliverables", "label": "Deliverables", "kind": "list", "item": { "kind": "string" } },
+            { "key": "stack", "label": "Stack", "kind": "list", "item": { "kind": "string" } },
+            { "key": "timeline", "label": "Timeline", "kind": "text" },
+            { "key": "figmaUrl", "label": "Figma URL", "kind": "url" }
         ]
     }
 }

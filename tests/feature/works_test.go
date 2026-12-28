@@ -62,3 +62,24 @@ func TestWorksShowDropsDuplicateProcessCard(t *testing.T) {
 		AssertPropCount("related", 2).
 		AssertProp("related.0.slug", "einheit")
 }
+
+func TestWorksShowExposesTemplateFields(t *testing.T) {
+	t.Parallel()
+	client := tests.New(t)
+
+	client.Get("/works/melz-logistics").
+		AssertOK().
+		AssertInertia("Works/Show").
+		AssertProp("project.showcase.0.src", "/images/works/melz-logistics.webp").
+		AssertPropCount("project.showcase", 1).
+		AssertProp("project.stats.0.value", "89%").
+		AssertProp("project.stats.0.label", "Conversion rate").
+		AssertPropCount("project.stack", 2).
+		AssertProp("project.stack.0", "Figma").
+		AssertProp("template.detailsLabel", "Project Details").
+		AssertProp("template.overviewLabel", "Overview & Goals").
+		AssertProp("template.liveLabel", "Visit Live Site").
+		AssertProp("template.figmaLabel", "View Figma").
+		AssertProp("template.prevLabel", "Previous image").
+		AssertProp("template.nextLabel", "Next image")
+}

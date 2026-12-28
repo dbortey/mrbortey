@@ -31,6 +31,9 @@
         ],
         "siteLabel": "einheit.co",
         "siteUrl": "https://einheit.co/",
+        "showcase": [{ "src": "/images/works/einheit.webp", "width": 1802, "height": 937 }],
+        "stats": [{ "value": "90%", "label": "Conversion rate" }],
+        "stack": ["Figma"],
         "slug": "einheit",
         "title": "Einheit",
         "tldr": {
@@ -86,6 +89,9 @@
         ],
         "siteLabel": "myescrow.africa",
         "siteUrl": "https://myescrow.africa/",
+        "showcase": [{ "src": "/images/works/my-escrow-africa.webp", "width": 1802, "height": 937 }],
+        "stats": [{ "value": "84%", "label": "Qualified visitors into clients" }],
+        "stack": ["Figma", "Webflow"],
         "slug": "my-escrow-africa",
         "title": "My Escrow Africa",
         "tldr": {
@@ -156,6 +162,9 @@
         ],
         "siteLabel": "melzlogistics.com",
         "siteUrl": "https://melzlogistics.com/",
+        "showcase": [{ "src": "/images/works/melz-logistics.webp", "width": 1802, "height": 937 }],
+        "stats": [{ "value": "89%", "label": "Conversion rate" }],
+        "stack": ["Figma", "WordPress"],
         "slug": "melz-logistics",
         "title": "Melz Logistics",
         "tldr": {
@@ -184,7 +193,6 @@
             "Ship cross‑platform access: responsive web, web app, and native Android app.",
             "Optimize for conversion and compliance: verification, secure data capture, and minimal friction."
         ],
-        "linkInline": true,
         "process": [
             {
                 "text": "Start with registration: We launched the multi‑step member registration first to validate demand and capture members immediately; this reduced time‑to‑value and let the client begin onboarding before the full CMS and landing page were complete."
@@ -229,6 +237,9 @@
         ],
         "siteLabel": "kapitalpool.com",
         "siteUrl": "https://kapitalpool.com/",
+        "showcase": [{ "src": "/images/works/kapitalpool.webp", "width": 1802, "height": 937 }],
+        "stats": [{ "value": "~80%", "label": "Qualified visitors into members" }],
+        "stack": ["Figma", "Webflow", "Android Studio"],
         "slug": "kapitalpool",
         "title": "Kapital Pool",
         "tldr": {
@@ -252,7 +263,6 @@
             "– Ship a production Webflow build that matches the design and can be exported for client integration.",
             "– Prioritize accessibility and performance across devices."
         ],
-        "linkInline": true,
         "process": [
             {
                 "text": "– Problem framed clearly: distilled the client’s goals and visitor needs into a single, scannable value proposition that set expectations immediately."
@@ -285,6 +295,9 @@
         ],
         "siteLabel": "letsfish.africa",
         "siteUrl": "https://letsfish.africa/",
+        "showcase": [{ "src": "/images/works/fish-africa.webp", "width": 1802, "height": 937 }],
+        "stats": [{ "value": "87%", "label": "Qualified visitors into clients" }],
+        "stack": ["Figma", "Webflow"],
         "slug": "fish-africa",
         "title": "Fish Africa",
         "tldr": {

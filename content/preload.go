@@ -48,6 +48,9 @@ func (l *Loader) Preload() (Preload, error) {
 	for _, project := range projects {
 		pages = append(pages, "/works/"+project.Slug)
 		addImage(project.Cover.Src)
+		for _, image := range project.Showcase {
+			addImage(image.Src)
+		}
 		for _, screenshot := range project.Screenshots {
 			addImage(screenshot.Src)
 		}

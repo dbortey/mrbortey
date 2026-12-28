@@ -7,11 +7,21 @@
             "content": {
                 "tldrLabel": "TLDR~",
                 "goalsLabel": "Goals",
+                "overviewLabel": "Overview & Goals",
+                "detailsLabel": "Project Details",
+                "roleLabel": "Role",
                 "processLabel": "How it went",
                 "deliverablesLabel": "Deliverables",
+                "stackLabel": "Stack",
+                "timelineLabel": "Timeline",
+                "liveLabel": "Visit Live Site",
+                "figmaLabel": "View Figma",
                 "relatedHeading": "Transform ideas into reality",
                 "backLabel": "Back To All Works",
                 "zoomLabel": "Zoom image",
+                "prevLabel": "Previous image",
+                "nextLabel": "Next image",
+                "slideLabel": "Showcase image",
                 "closeLabel": "Close image preview",
                 "lightboxLabel": "Image preview"
             }

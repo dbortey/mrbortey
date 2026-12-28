@@ -15,30 +15,49 @@ type Screenshot = {
     height: number;
 };
 
+type Stat = {
+    value: string;
+    label: string;
+};
+
 type Project = {
     slug: string;
     title: string;
     cover: ImageData;
+    showcase?: ImageData[] | null;
     siteUrl: string;
     siteLabel: string;
-    linkInline?: boolean;
     role: string;
     roleText: string;
     tldr: Paragraph;
+    stats?: Stat[];
     goals: string[];
     process: Paragraph[];
     screenshots: Screenshot[];
     deliverables: string[];
+    stack?: string[];
+    timeline?: string;
+    figmaUrl?: string;
 };
 
 type Template = {
     tldrLabel: string;
     goalsLabel: string;
+    overviewLabel: string;
+    detailsLabel: string;
+    roleLabel: string;
     processLabel: string;
     deliverablesLabel: string;
+    stackLabel: string;
+    timelineLabel: string;
+    liveLabel: string;
+    figmaLabel: string;
     relatedHeading: string;
     backLabel: string;
     zoomLabel: string;
+    prevLabel: string;
+    nextLabel: string;
+    slideLabel: string;
     closeLabel: string;
     lightboxLabel: string;
 };
@@ -66,6 +85,10 @@ function RichText({ paragraph }: { paragraph: Paragraph }) {
     );
 }
 
+function itemText(value: string): string {
+    return value.replace(/^[\s\-–—]+/, '');
+}
+
 function ZoomIcon() {
     return (
         <svg viewBox="0 0 24 24" width="12" height="12" fill="none" aria-hidden="true">
@@ -80,11 +103,133 @@ function ZoomIcon() {
     );
 }
 
+function ChevronIcon({ direction }: { direction: 'prev' | 'next' }) {
+    return (
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+            <path
+                d={direction === 'prev' ? 'm15 5-7 7 7 7' : 'm9 5 7 7-7 7'}
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+            />
+        </svg>
+    );
+}
+
 function CloseIcon() {
     return (
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true">
             <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
         </svg>
+    );
+}
+
+type SliderLabels = {
+    prev: string;
+    next: string;
+    slide: string;
+    zoom: string;
+};
+
+function ImageSlider({
+    slides,
+    labels,
+    onOpen,
+    className,
+}: {
+    slides: ImageData[];
+    labels: SliderLabels;
+    onOpen: (src: string, trigger: HTMLElement) => void;
+    className?: string;
+}) {
+    const [active, setActive] = useState(0);
+    const trackRef = useRef<HTMLDivElement>(null);
+
+    if (slides.length === 0) {
+        return null;
+    }
+
+    const current = Math.min(active, slides.length - 1);
+
+    function goTo(target: number) {
+        const track = trackRef.current;
+        const next = Math.min(Math.max(target, 0), slides.length - 1);
+        if (!track) {
+            return;
+        }
+        track.scrollTo({ left: track.clientWidth * next, behavior: 'smooth' });
+        setActive(next);
+    }
+
+    function sync() {
+        const track = trackRef.current;
+        if (!track || track.clientWidth === 0) {
+            return;
+        }
+        setActive(Math.min(Math.max(Math.round(track.scrollLeft / track.clientWidth), 0), slides.length - 1));
+    }
+
+    return (
+        <div className={`case-slider${className ? ` ${className}` : ''}`}>
+            <div className="case-slider-track" ref={trackRef} onScroll={sync}>
+                {slides.map((image, index) => (
+                    <div className="case-slider-slide" key={`${image.src}-${index}`}>
+                        <img
+                            className="case-slider-image"
+                            src={image.src}
+                            alt={image.alt ?? ''}
+                            width={image.width}
+                            height={image.height}
+                            style={{ objectPosition: focalPosition(image) }}
+                            onClick={(event) => onOpen(image.src, event.currentTarget)}
+                        />
+                    </div>
+                ))}
+            </div>
+            {slides.length > 1 && (
+                <>
+                    <button
+                        type="button"
+                        className="case-slider-nav case-slider-nav--prev"
+                        aria-label={labels.prev}
+                        disabled={current === 0}
+                        onClick={() => goTo(current - 1)}
+                    >
+                        <ChevronIcon direction="prev" />
+                    </button>
+                    <button
+                        type="button"
+                        className="case-slider-nav case-slider-nav--next"
+                        aria-label={labels.next}
+                        disabled={current === slides.length - 1}
+                        onClick={() => goTo(current + 1)}
+                    >
+                        <ChevronIcon direction="next" />
+                    </button>
+                    <div className="case-slider-dots">
+                        {slides.map((image, index) => (
+                            <button
+                                key={`${image.src}-dot-${index}`}
+                                type="button"
+                                className="case-slider-dot"
+                                aria-label={`${labels.slide} ${index + 1}`}
+                                aria-current={current === index ? 'true' : undefined}
+                                onClick={() => goTo(index)}
+                            />
+                        ))}
+                    </div>
+                </>
+            )}
+            <button
+                type="button"
+                className="case-shot-zoom"
+                aria-label={labels.zoom}
+                onClick={(event) => onOpen(slides[current].src, event.currentTarget)}
+            >
+                <ZoomIcon />
+            </button>
+        </div>
     );
 }
 
@@ -141,169 +286,206 @@ export default function WorksShow({ project, related, template }: Props) {
     function openLightbox(src: string, trigger: HTMLElement) {
         const opener =
             trigger instanceof HTMLImageElement
-                ? (trigger.parentElement?.querySelector<HTMLElement>('.case-shot-zoom') ?? null)
+                ? (trigger.closest('.case-slider')?.querySelector<HTMLElement>('.case-shot-zoom') ?? null)
                 : trigger;
         openerRef.current = opener;
         setLightbox(src);
     }
 
+    const stats = project.stats ?? [];
+    const primaryStat = stats[0];
+    const secondaryStats = stats.slice(1);
+    const showcaseSlides = (project.showcase ?? []).filter((image) => image.src);
+    const slides = showcaseSlides.length > 0 ? showcaseSlides : [project.cover];
+    const stack = project.stack ?? [];
+    const sliderLabels: SliderLabels = {
+        prev: template.prevLabel,
+        next: template.nextLabel,
+        slide: template.slideLabel,
+        zoom: template.zoomLabel,
+    };
+
     return (
         <article className="case-study">
-            <section className="case-hero">
-                <div className="case-hero-media" aria-hidden="true">
-                    <img
-                        className="case-hero-image"
-                        src={project.cover.src}
-                        alt=""
-                        width={1802}
-                        height={937}
-                        style={{ objectPosition: focalPosition(project.cover) }}
-                    />
-                </div>
-
-                <div className="case-hero-title-row">
-                    <div className="case-hero-title-container">
-                        <div className="case-hero-title-wrap">
-                            <h1 className="case-title">{project.title}</h1>
-                        </div>
-                    </div>
-                    <div className="case-hero-spacer" aria-hidden="true" />
-                </div>
-            </section>
-
-            <div className="case-content-wrap">
-                <div className="case-content-outer">
-                    <div className="case-panel">
-                        <div className="case-panel-inner">
-                            <div className={`case-content case-content--${project.slug}`}>
-                                <a
-                                    className={`case-site-link${project.linkInline ? ' case-site-link--inline' : ''}`}
-                                    href={project.siteUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    <span className="case-site-link-label">{project.siteLabel}</span>
-                                </a>
-
-                                <section className="case-card">
-                                    <h2 className="case-card-title case-card-title--role">{project.role}</h2>
-                                    <p className="case-body">{project.roleText}</p>
-                                </section>
-
-                                <section className="case-card">
-                                    <h2 className="case-card-title case-card-title--standard">{template.tldrLabel}</h2>
-                                    <p className="case-body case-body--tldr">
-                                        <RichText paragraph={project.tldr} />
-                                    </p>
-                                </section>
-
-                                <section className="case-card">
-                                    <h2 className="case-card-title case-card-title--standard">{template.goalsLabel}</h2>
-                                    <div className="case-list case-list--spaced">
-                                        {project.goals.map((goal) => (
-                                            <p key={goal} className="case-body case-list-item">
-                                                {goal}
-                                            </p>
-                                        ))}
-                                    </div>
-                                </section>
-
-                                <section className="case-card">
-                                    <h2 className="case-card-title case-card-title--tight">{template.processLabel}</h2>
-                                    <div className="case-list case-list--spaced">
-                                        {project.process.map((paragraph) => (
-                                            <p key={paragraph.text} className="case-body case-list-item">
-                                                <RichText paragraph={paragraph} />
-                                            </p>
-                                        ))}
-                                    </div>
-                                </section>
-
-                                <div className="case-shots">
-                                    {project.screenshots.map((shot) => (
-                                        <figure key={shot.src} className="case-shot">
-                                            <img
-                                                className="case-shot-image"
-                                                src={shot.src}
-                                                width={shot.width}
-                                                height={shot.height}
-                                                alt=""
-                                                loading="lazy"
-                                                onClick={(event) => openLightbox(shot.src, event.currentTarget)}
-                                            />
-                                            <button
-                                                type="button"
-                                                className="case-shot-zoom"
-                                                aria-label={template.zoomLabel}
-                                                onClick={(event) => openLightbox(shot.src, event.currentTarget)}
-                                            >
-                                                <ZoomIcon />
-                                            </button>
-                                        </figure>
-                                    ))}
-                                </div>
-
-                                <section className="case-card">
-                                    <h2 className="case-card-title case-card-title--standard">
-                                        {template.deliverablesLabel}
-                                    </h2>
-                                    <div className="case-list">
-                                        {project.deliverables.map((item) => (
-                                            <p key={item} className="case-body case-list-item">
-                                                {item}
-                                            </p>
-                                        ))}
-                                    </div>
-                                </section>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <section className="case-related">
-                    <div className="case-related-heading-row">
-                        <h2 className="case-related-heading">{template.relatedHeading}</h2>
-                    </div>
-
-                    <div className="case-related-loop">
-                        <div className="case-related-grid">
-                            {related.map((item) => (
-                                <article key={item.slug} className="case-related-item">
-                                    <div className="case-related-card">
-                                        <Link
-                                            href={`/works/${item.slug}`}
-                                            className="case-related-image-link"
-                                            tabIndex={-1}
-                                            aria-hidden="true"
-                                        >
-                                            <img
-                                                className="case-related-image"
-                                                src={item.cover.src}
-                                                alt=""
-                                                width={1802}
-                                                height={937}
-                                                loading="lazy"
-                                                style={{ objectPosition: focalPosition(item.cover) }}
-                                            />
-                                        </Link>
-                                        <div className="case-related-title-row">
-                                            <Link href={`/works/${item.slug}`} className="case-related-title-link">
-                                                <h3 className="case-related-title">{item.title}</h3>
-                                            </Link>
-                                        </div>
-                                    </div>
-                                </article>
-                            ))}
-                        </div>
-                    </div>
-                </section>
-            </div>
-
-            <div className="case-back-wrap">
+            <div className="case-shell">
                 <Link href="/works" className="case-back">
+                    <span className="case-back-arrow" aria-hidden="true">
+                        ←
+                    </span>
                     {template.backLabel}
                 </Link>
+                <header className="case-header">
+                    <div className="case-header-copy">
+                        <h1 className="case-title">{project.title}</h1>
+                        <p className="case-role-line">
+                            <span className="case-role">{project.role}</span>
+                            <span className="case-role-sep" aria-hidden="true">
+                                —
+                            </span>
+                            <span className="case-role-text">{project.roleText}</span>
+                        </p>
+                    </div>
+                    <div className="case-header-actions">
+                        {primaryStat && (
+                            <span className="case-metric">
+                                <span className="case-metric-value">{primaryStat.value}</span>
+                                <span className="case-metric-label">{primaryStat.label}</span>
+                            </span>
+                        )}
+                        <a
+                            className="case-action case-action--primary"
+                            href={project.siteUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${template.liveLabel}: ${project.siteLabel}`}
+                        >
+                            {template.liveLabel}
+                        </a>
+                        {project.figmaUrl && (
+                            <a
+                                className="case-action"
+                                href={project.figmaUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                {template.figmaLabel}
+                            </a>
+                        )}
+                    </div>
+                </header>
+
+                <ImageSlider
+                    key={`showcase-${project.slug}`}
+                    className="case-showcase"
+                    slides={slides}
+                    labels={sliderLabels}
+                    onOpen={openLightbox}
+                />
+
+                {secondaryStats.length > 0 && (
+                    <div className="case-stats">
+                        {secondaryStats.map((stat) => (
+                            <div key={`${stat.value}-${stat.label}`} className="case-stat">
+                                <span className="case-stat-value">{stat.value}</span>
+                                <span className="case-stat-label">{stat.label}</span>
+                            </div>
+                        ))}
+                    </div>
+                )}
+
+                <div className="case-grid">
+                    <section className="case-card case-card--details">
+                        <h2 className="case-card-heading">{template.detailsLabel}</h2>
+                        <dl className="case-details">
+                            <div className="case-detail">
+                                <dt>{template.roleLabel}</dt>
+                                <dd>{project.role}</dd>
+                            </div>
+                            <div className="case-detail">
+                                <dt>{template.deliverablesLabel}</dt>
+                                <dd>
+                                    <ul className="case-detail-list">
+                                        {project.deliverables.map((item) => (
+                                            <li key={item}>{itemText(item)}</li>
+                                        ))}
+                                    </ul>
+                                </dd>
+                            </div>
+                            {stack.length > 0 && (
+                                <div className="case-detail">
+                                    <dt>{template.stackLabel}</dt>
+                                    <dd>
+                                        <ul className="case-stack">
+                                            {stack.map((item) => (
+                                                <li key={item} className="case-stack-pill">
+                                                    {item}
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </dd>
+                                </div>
+                            )}
+                            {project.timeline && (
+                                <div className="case-detail">
+                                    <dt>{template.timelineLabel}</dt>
+                                    <dd>{project.timeline}</dd>
+                                </div>
+                            )}
+                        </dl>
+                    </section>
+
+                    <section className="case-card case-card--overview">
+                        <h2 className="case-card-heading">{template.overviewLabel}</h2>
+                        <h3 className="case-card-subheading">{template.tldrLabel}</h3>
+                        <p className="case-body case-body--tldr">
+                            <RichText paragraph={project.tldr} />
+                        </p>
+                        <h3 className="case-card-subheading">{template.goalsLabel}</h3>
+                        <ul className="case-detail-list">
+                            {project.goals.map((goal) => (
+                                <li key={goal}>{itemText(goal)}</li>
+                            ))}
+                        </ul>
+                    </section>
+                </div>
+
+                <section className="case-card case-card--process">
+                    <h2 className="case-card-heading">{template.processLabel}</h2>
+                    <div className="case-process">
+                        {project.process.map((paragraph) => (
+                            <p key={paragraph.text} className="case-body">
+                                <RichText paragraph={paragraph} />
+                            </p>
+                        ))}
+                    </div>
+                </section>
+
+                <ImageSlider
+                    key={`shots-${project.slug}`}
+                    className="case-shots"
+                    slides={project.screenshots}
+                    labels={sliderLabels}
+                    onOpen={openLightbox}
+                />
             </div>
+
+            <section className="case-related">
+                <div className="case-related-heading-row">
+                    <h2 className="case-related-heading">{template.relatedHeading}</h2>
+                </div>
+
+                <div className="case-related-loop">
+                    <div className="case-related-grid">
+                        {related.map((item) => (
+                            <article key={item.slug} className="case-related-item">
+                                <div className="case-related-card">
+                                    <Link
+                                        href={`/works/${item.slug}`}
+                                        className="case-related-image-link"
+                                        tabIndex={-1}
+                                        aria-hidden="true"
+                                    >
+                                        <img
+                                            className="case-related-image"
+                                            src={item.cover.src}
+                                            alt=""
+                                            width={1802}
+                                            height={937}
+                                            loading="lazy"
+                                            style={{ objectPosition: focalPosition(item.cover) }}
+                                        />
+                                    </Link>
+                                    <div className="case-related-title-row">
+                                        <Link href={`/works/${item.slug}`} className="case-related-title-link">
+                                            <h3 className="case-related-title">{item.title}</h3>
+                                        </Link>
+                                    </div>
+                                </div>
+                            </article>
+                        ))}
+                    </div>
+                </div>
+            </section>
 
             {lightbox &&
                 createPortal(

@@ -91,7 +91,7 @@ Image focal points are stored as percentages (`0–100`) and rendered as `object
 
 ## Works
 
-`content/works.json` is a plain array of projects in display order (also drives related works). Each project is validated on save: unique `slug` matching `^[a-z0-9]+(-[a-z0-9]+)*$`, non-empty `title`, `cover.src`, and screenshots with positive `width`/`height`. `slug` is fixed after creation. Editable fields are listed under `schema.works.fields`.
+`content/works.json` is a plain array of projects in display order (also drives related works). Each project is validated on save: unique `slug` matching `^[a-z0-9]+(-[a-z0-9]+)*$`, non-empty `title`, `cover.src`, and screenshots with positive `width`/`height`. A project may also carry `showcase` (the slider images on the case-study page, each with positive `width`/`height`), `stats` (`value`/`label` pairs — the first is the header badge, the rest become the stat strip), `stack`, `timeline` and `figmaUrl`. `slug` is fixed after creation. Editable fields are listed under `schema.works.fields`.
 
 ## Site
 

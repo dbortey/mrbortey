@@ -20,20 +20,29 @@ type Screenshot struct {
 	Height int    `json:"height"`
 }
 
+type Stat struct {
+	Value string `json:"value"`
+	Label string `json:"label"`
+}
+
 type Project struct {
 	Slug         string       `json:"slug"`
 	Title        string       `json:"title"`
 	Cover        Image        `json:"cover"`
+	Showcase     []Image      `json:"showcase,omitempty"`
 	SiteURL      string       `json:"siteUrl"`
 	SiteLabel    string       `json:"siteLabel"`
-	LinkInline   bool         `json:"linkInline,omitempty"`
 	Role         string       `json:"role"`
 	RoleText     string       `json:"roleText"`
 	TLDR         Paragraph    `json:"tldr"`
+	Stats        []Stat       `json:"stats,omitempty"`
 	Goals        []string     `json:"goals"`
 	Process      []Paragraph  `json:"process"`
 	Screenshots  []Screenshot `json:"screenshots"`
 	Deliverables []string     `json:"deliverables"`
+	Stack        []string     `json:"stack,omitempty"`
+	Timeline     string       `json:"timeline,omitempty"`
+	FigmaURL     string       `json:"figmaUrl,omitempty"`
 }
 
 func (l *Loader) Projects() ([]Project, error) {
